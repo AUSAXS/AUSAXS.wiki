@@ -1,4 +1,3 @@
-# Validation of electron microscopy maps
 Welcome to this short tutorial on our EM validation method. Here we will cover all of the arguments and settings which are available for the fitting procedure. 
 
 The program requires just two mandatory arguments: a location of a map file, and a location of a SAXS data file. 
