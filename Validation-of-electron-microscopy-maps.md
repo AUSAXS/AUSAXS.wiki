@@ -42,13 +42,13 @@ Arguments are handled by [CLI11](https://github.com/CLIUtils/CLI11). You can see
 | `--fixed-weight`   | Enable fixed weights       | The weight of all dummy atoms will be set to unity. |
 
 ### Settings file
-The settings file is a handy tool for setting new default values. All arguments (and even some additional options) can be set in this file, and then automatically be used in future runs. The settings file can either be manually set using the `--settings` argument, or by placing it in the same folder as the structure file, in which case it will be used automatically. 
+The settings file is a handy tool for setting new default values. All arguments (and even some additional options) can be set in this file, and then automatically be used in future runs. The settings file can either be manually set using the `--settings` argument, or by placing it in the same folder as the SAXS datafile, in which case it will be automatically found and used. Options from the command line takes precedence over the settings file. 
 
 The most useful options beyond the arguments from the argument list are 
 |  Name  | Description |
 |--------|-------------|
 | `skip` | Skip the first N entries in the SAXS data file. |
-| `charge-levels` | Set the number of partial histograms to use. These will be uniformly distributed between the `levelmin` and `levelmax` levels. This is primarily useful if the scanned range is very large. |
+| `charge-levels` | Set the number of partial histograms to use. These will be uniformly distributed between the `levelmin` and `levelmax` levels. This is primarily useful if the scanned range is very large. Note: increasing this may significantly increase the RAM usage. |
 | `format` | Set the format of the outputted figures. |
 
 ### q-range
