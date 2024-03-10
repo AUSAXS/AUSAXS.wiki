@@ -39,7 +39,7 @@ Arguments are handled by [CLI11](https://github.com/CLIUtils/CLI11). You can see
 | `--frequency`      | Set the sampling frequency | This determines how often the map will be sampled for dummy atoms. |
 | `--max-iterations` | Set the maximum number of evaluations | This is a soft limit on the number of evaluations made during the fit. Typically up to 50% more evaluations than this value are used. |
 | `--no-hydrate`     | Disable hydration          | The dummy models will not be hydrated. |
-| `--fixed-weight`   | Enable fixed weights       | The weight of all dummy atoms will be set to unity. |
+| `--dynamic-weight` | Enable dynamic weights     | The weight of all dummy atoms will be extracted from the map. |
 
 ### Settings file
 The settings file is a handy tool for setting new default values. All arguments (and even some additional options) can be set in this file, and then automatically be used in future runs. The settings file can either be manually set using the `--settings` argument, or by placing it in the same folder as the SAXS datafile, in which case it will be automatically found and used. Options from the command line takes precedence over the settings file. 
@@ -65,5 +65,5 @@ Note that since this sampling frequency directly relates to the information cont
 ### To hydrate or not to hydrate
 By default all dummy structures are hydrated. While our hydration algorithm runs in linear time, it will have a small impact on the runtime. If you believe your structure does not need a hydration layer for some reason, this feature can be disabled by adding the `--no-hydrate` argument.
 
-### Using fixed weights
-By default all dummy atoms are weighted with the charge density at their specific location in the EM map. This works perfectly well in most cases, but it does have a caveat: low-density noise can easily be included without significantly impacting the evaluated scattering curve. Thus we have added this option which sets all dummy atom weights to unity, meaning the low-density noise will now become relevant again. This can sometimes help with shifting minima from the low-threshold noisy region to more physical higher threshold regions.  
+### Using dynamic weights
+By default all dummy atoms are weighted with the same weight of unity. If you would instead like to use the density information from the map itself as weights instead, you can supply the `--dynamic-weights` argument. Note that with dynamic weights low-density noise does not contribute significantly to the scattering profile, and will thus sometimes be included in the optimized structure. See the article for more details on this. 
