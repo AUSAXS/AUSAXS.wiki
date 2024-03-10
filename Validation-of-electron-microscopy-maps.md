@@ -63,7 +63,7 @@ The argument `--frequency` determines how often dummy atoms will be sampled from
 Note that since this sampling frequency directly relates to the information content in the dummy model, using higher values introduces more noise to the $\chi^2$-landscape. 
 
 ### To hydrate or not to hydrate
-By default all dummy structures are hydrated. While our hydration algorithm runs in linear time, it will have a small impact on the runtime. If you believe your structure does not need a hydration layer for some reason, this feature can be disabled by adding the `--no-hydrate`
+By default all dummy structures are hydrated. While our hydration algorithm runs in linear time, it will have a small impact on the runtime. If you believe your structure does not need a hydration layer for some reason, this feature can be disabled by adding the `--no-hydrate` argument.
 
 ### Using fixed weights
 By default all dummy atoms are weighted with the charge density at their specific location in the EM map. This works perfectly well in most cases, but it does have a caveat: low-density noise can easily be included without significantly impacting the evaluated scattering curve. Thus we have added this option which sets all dummy atom weights to unity, meaning the low-density noise will now become relevant again. This can sometimes help with shifting minima from the low-threshold noisy region to more physical higher threshold regions.  
