@@ -24,7 +24,7 @@ You will also find a copy of the *used* parts of the original scattering data fi
 Finally you will also find the `model.pdb` file, which contains the dummy structure. Note that if your map is very big, this file may be split into several numerated parts. 
 
 ## Graphical user interface
-We have developed a custom GUI using [elements](https://github.com/cycfi/elements) supporting the most common options. If you prefer to use a visual interface, simply download and run the executable from the latest [release](https://github.com/klytje/AUSAXS/releases). The rest of this guide assumes you are using the command-line version. 
+We have developed a custom GUI using [elements](https://github.com/cycfi/elements) supporting the most common options. If you prefer to use a visual interface, simply download and run the executable from the latest [release](https://github.com/klytje/AUSAXS/releases). If you do use this, you can skip over the next section on the command-line arguments. 
 
 ## Arguments
 Arguments are handled by [CLI11](https://github.com/CLIUtils/CLI11). You can see a list of available arguments by providing the `--help` argument. 
