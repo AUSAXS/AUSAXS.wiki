@@ -1,4 +1,4 @@
-Compiling and installing the AUSAXS software is fairly straightforward, requiring only that `curl` is available on the system. Since the codebase is written in modern `C++20`, a recent compiler supporting this is also required. 
+Recent precompiled executables are available for Windows & Linux in the [releases](https://github.com/klytje/AUSAXS/releases). If you prefer compiling the library by yourself, this is also fairly straigtforward, requiring only that `curl` is available on the system. Since the codebase is written in modern `C++20`, a recent compiler supporting this is also required. 
 
 ### Linux
 1. Make sure you have the prerequisites installed  
