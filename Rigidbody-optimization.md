@@ -1,3 +1,6 @@
+_**Notice**: This tool is still in active development._
+
+
 This tool allows you to perform custom rigidbody optimizations on your structures. Here we cover all of the arguments and settings available for the procedure, and also how to create your custom configuration files. 
 
 ### Arguments
