@@ -40,10 +40,10 @@ _Multiple paths_: Load each structure as a separate body. The `splits` argument 
 Bodies constructed using this element can be referred to using the default names `bx`, where `x` is a simple counter starting at `1`. Alternatively if the `names` argument is supplied, they can be referred to using those. 
 
 ### `constrain <first>, <second>, <iatom1>, <iatom2>, <type>`: 
-Create a new constraint from body `first` to body `second`.
-_If `iatom1` and `iatom2` are supplied:_ Create a constraint between the given carbon atoms. 
-_If `type = center_mass`:_ Create a constraint between the center-mass atoms of the two bodies. 
-_If `type = closest`:_ Create a constraint between the two closest atoms of the two bodies. 
+Create a new constraint from body `first` to body `second`.  
+_If `iatom1` and `iatom2` are supplied:_ Create a constraint between the given carbon atoms.  
+_If `type = center_mass`:_ Create a constraint between the center-mass atoms of the two bodies.  
+_If `type = closest`:_ Create a constraint between the two closest atoms of the two bodies.  
 Note that you can use the body names for the two arguments `first` and `second`. `iatom1` and `iatom2` must be integer numbers, which you can get from e.g. PyMOL. 
 
 ### `autoconstrain <strategy>`: 
