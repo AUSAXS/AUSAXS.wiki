@@ -3,7 +3,7 @@ _**Notice**: This tool is still in active development._
 
 This tool allows you to perform custom rigidbody optimizations on your structures. Here we cover all of the arguments and settings available for the procedure, and also how to create your custom configuration files. 
 
-### Arguments
+# Arguments
 Only two arguments are required for the most basic usage: a path to an atomic model file, and the path to a SAXS data file:  
 `saxs_fitter <model file> <saxs file>`
 
@@ -18,12 +18,55 @@ Due to the modular nature of our optimization algorithm, you can specify your ve
 |`loop` | `N` | The most basic element, the loop, loops over all following elements `N` times. Terminate the section using an `end` element. |
 | `end` | | This element marks the end of a previously declared loop. 
 | `load` | `path`, `splits`, `names` | Load a `.pdb` file into memory and prepare it for optimization. |
-| `constrain` | `body1`, `body2`, `id1`, `id2`, `type` | Impose a new restraint on the structure. |
+| `constrain` | `first`, `second`, `iatom1`, `iatom2`, `type` | Impose a new restraint on the structure. |
 | `autoconstrain` | `strategy` | Generate automatic constraints on the structure. |
-| `parameter` | `decay time`, `translate`, `rotate`, `strategy`, `decay strategy` | Specify how the transformation parameters should be generated. |
+| `parameter` | `iterations`, `translate`, `rotate`, `strategy`, `decay_strategy` | Specify how the transformation parameters should be generated. |
 | `select` | `strategy` | Specify how to select the bodies to transform. | 
 | `transform` | `strategy` | Specify how to perform the transform. | 
 | `optimize` | | Optimize the structure once using the currently active strategies. |
 | `every` | `N` | Perform the following elements for every `N` iterations. Terminate the section using an `end` element. 
 | `save` | `path` | Save the current conformation at the specified location. If the extension is `.pdb`, a pdb file will be generated. If the extension is `.xyz`, the current conformation will be appended to the animation file. |
 | `save_on_improve` | `path` | See the `save` element for details. The save is triggered when the `optimize` element discovers a better conformation. |
+
+### `loop <N>`: 
+Start a new section which will be run `N` times. Terminate the section using the `end` element. 
+
+### `end`:
+Mark the end of either a `loop` or `every` element.
+
+### `load <paths> <splits> <names>`:
+_Single path_: Load the given structure into memory and prepare it for optimization. The structure will be split into multiple bodies at the atomic indices defined by `splits`. 
+_Multiple paths_: Load each structure as a separate body. The `splits` argument will be ignored in this case. 
+Bodies constructed using this element can be referred to using the default names `bx`, where `x` is a simple counter starting at `1`. Alternatively if the `names` argument is supplied, they can be referred to using those. 
+
+### `constrain <first>, <second>, <iatom1>, <iatom2>, <type>`: 
+Create a new constraint from body `first` to body `second`.
+_If `iatom1` and `iatom2` are supplied:_ Create a constraint between the given carbon atoms. 
+_If `type = center_mass`:_ Create a constraint between the center-mass atoms of the two bodies. 
+_If `type = closest`:_ Create a constraint between the two closest atoms of the two bodies. 
+Note that you can use the body names for the two arguments `first` and `second`. `iatom1` and `iatom2` must be integer numbers, which you can get from e.g. PyMOL. 
+
+### `autoconstrain <strategy>`: 
+Automatically create constraints between all bodies. 
+_If `strategy = linear`:_ Create a constraint between each sequential body at their closest point. 
+_If `strategy = volumetric`:_ Create a constraint between each pair of bodies which are in close proximity to each other. 
+
+### `parameter <iterations> <translate> <rotate> <strategy> <decay_strategy>`:
+Specify a new generator for the transformation parameters.  
+* `iterations` argument determines the decay rate of the generator. The amplitudes of both the translatorial and rotational components will go to zero after this number of iterations.  
+* `translate` argument determines the starting amplitude of the translatorial component in angstroms.  
+* `rotate` argument determines the starting amplitude of the rotational component in radians.  
+* `strategy` options: `rotate_only`, `translate_only`, `both`.  
+* `decay_strategy` options: `linear`, `exponential`
+
+### `select`:
+
+### `transform`:
+
+### `optimize`:
+
+### `every`: 
+
+### `save`:
+
+### `save_on_improvement`
