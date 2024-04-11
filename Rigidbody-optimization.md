@@ -59,14 +59,24 @@ Specify a new generator for the transformation parameters.
 * `strategy` options: `rotate_only`, `translate_only`, `both`.  
 * `decay_strategy` options: `linear`, `exponential`
 
-### `select`:
+### `select <strategy>`:
+Specify how to select the bodies to transform.  
+Options for `strategy`: `random_body`, `random_constraint`, `sequential`
 
-### `transform`:
+### `transform <strategy>`:
+Specify how to apply the transformation to the bodies.  
+Options for `strategy`: `rigid_transform`, `single_transform`
 
 ### `optimize`:
+Perform a single optimization using the currently specified strategies. 
 
-### `every`: 
+### `every <N>`: 
+Start a new section which will be run once for every `N` iterations. 
 
-### `save`:
+### `save <path>`:
+Save the current conformation.  
+_If the extension is `pdb`:_ Save the current structure in the `pdb` format.  
+_If the extension is `xyz`:_ Append the current structure to the specified file. This is an animation format which can be played in PyMOL.  
 
-### `save_on_improvement`
+### `save_on_improvement <path>`
+This element is functionally identical to the `save` element, except the save will only be triggered when a `optimize` element finds a better conformation. 
