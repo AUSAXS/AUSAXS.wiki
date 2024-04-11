@@ -48,8 +48,8 @@ Note that you can use the body names for the two arguments `first` and `second`.
 
 ### `autoconstrain <strategy>`: 
 Automatically create constraints between all bodies. 
-_If `strategy = linear`:_ Create a constraint between each sequential body at their closest point. 
-_If `strategy = volumetric`:_ Create a constraint between each pair of bodies which are in close proximity to each other. 
+_If `strategy = linear`:_ Create a constraint between each sequential body at their closest point.  
+_If `strategy = volumetric`:_ Create a constraint between each pair of bodies which are in close proximity to each other.  
 
 ### `parameter <iterations> <translate> <rotate> <strategy> <decay_strategy>`:
 Specify a new generator for the transformation parameters.  
@@ -80,3 +80,43 @@ _If the extension is `xyz`:_ Append the current structure to the specified file.
 
 ### `save_on_improvement <path>`
 This element is functionally identical to the `save` element, except the save will only be triggered when a `optimize` element finds a better conformation. 
+
+## Example configuration:
+```
+load {
+	path data/rigidbody/LAR1-2/LAR1-2.pdb
+	splits 5 10 15 20
+}
+autoconstrain linear
+constrain {
+	first b1
+	second b2
+	type closest
+}
+save initial_state.pdb
+parameter_strategy {
+	iterations 100
+	translate 5
+	rotate 1
+	strategy rotate_only
+	decay_strategy linear
+}
+selection_strategy sequential
+loop 100
+	optimize_once
+		save_on_improvement trajectory.xyz
+end
+
+parameter_strategy {
+	iterations 1000
+	translate 5
+	rotate 1
+	strategy rotate_and_translate
+	decay_strategy linear
+}
+loop 1000
+	optimize_once
+		save_on_improvement trajectory.xyz
+end
+save final_state.pdb
+```
