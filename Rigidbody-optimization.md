@@ -84,7 +84,7 @@ This element is functionally identical to the `save` element, except the save wi
 ## Example configuration:
 ```
 load {
-	path data/rigidbody/LAR1-2/LAR1-2.pdb
+	path data/your_data.pdb
 	splits 5 10 15 20
 }
 autoconstrain linear
@@ -94,6 +94,7 @@ constrain {
 	type closest
 }
 save initial_state.pdb
+save trajectory.xyz
 parameter_strategy {
 	iterations 100
 	translate 5
