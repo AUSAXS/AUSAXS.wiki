@@ -35,9 +35,11 @@ Start a new section which will be run `N` times. Terminate the section using the
 Mark the end of either a `loop` or `every` element.
 
 ### `load <paths> <splits> <names>`:
-_Single path_: Load the given structure into memory and prepare it for optimization. The structure will be split into multiple bodies at the atomic indices defined by `splits`. 
+_Single path_: Load the given structure into memory and prepare it for optimization. The structure will be split into multiple bodies at the atomic indices defined by `splits`.  
 _Multiple paths_: Load each structure as a separate body. The `splits` argument will be ignored in this case. 
-Bodies constructed using this element can be referred to using the default names `bx`, where `x` is a simple counter starting at `1`. Alternatively if the `names` argument is supplied, they can be referred to using those. 
+Bodies constructed using this element can be referred to using the default names `bx`, where `x` is a simple counter starting at `1`. Alternatively if the `names` argument is supplied, they can be referred to using those.  
+_Wildcards_: You can use `%` to denote the position of a number to efficiently load many files with similar names.  
+&emsp;_Example_: Say you want to load the three files `file01.pdb`, `file02.pdb`, and `file03.pdb`. Then you can use `load file%%.pdb` to load them all. 
 
 ### `constrain <first>, <second>, <iatom1>, <iatom2>, <type>`: 
 Create a new constraint from body `first` to body `second`.  
