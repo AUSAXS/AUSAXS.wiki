@@ -64,11 +64,16 @@ Specify a new generator for the transformation parameters.
 
 ### `select <strategy>`:
 Specify how to select the bodies to transform.  
-Options for `strategy`: `random_body`, `random_constraint`, `sequential`
+Options for `strategy`:  
+&emsp;`random_body`: Select a random body to transform.  
+&emsp;`random_constraint`: Select a random constraint to transform from.  
+&emsp;`sequential`: Select each body in sequential order.  
 
 ### `transform <strategy>`:
 Specify how to apply the transformation to the bodies.  
-Options for `strategy`: `rigid_transform`, `single_transform`
+Options for `strategy`:  
+&emsp;`rigid_transform`: All bodies connected to the chosen body will be transformed as well.  
+&emsp;`single_transform`: Only the chosen body will be transformed. This is likely to violate other constraints on the chosen body with larger transformation paramters. 
 
 ### `optimize`:
 Perform a single optimization using the currently specified strategies. 
@@ -85,6 +90,17 @@ _If the extension is `xyz`:_ Append the current structure to the specified file.
 This element is functionally identical to the `save` element, except the save will only be triggered when a `optimize` element finds a better conformation. 
 
 ## Example configuration:
+First you must specify the structure to transform through the `load` element. Afterwards you can impose constraints on the loaded structure, either through the manual `constrain` elements or the automatic `autoconstrain`.  
+
+Next you can specify how your structure should be transformed. There are three parts that goes into such a specification:  
+&emsp; 1. Generating the transformation parameters,  
+&emsp; 2. Selecting which body to transform,  
+&emsp; 3. Specifying _how_ the selected body should be transformed.  
+These three parts are made available as the `transform`, `select`, and `transform` elements. 
+
+Finally you should specify how many iterations you want through the `loop` element, with an enclosed `optimize_once` element. This will run the actual optimization. Optionally you can add some `save_on_improvement` and `save` elements to get an insight into the actual optimization process. 
+
+A sample configuration file can be seen below. 
 ```
 load {
 	path data/your_data.pdb
