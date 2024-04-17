@@ -1,17 +1,18 @@
 _**Notice**: This tool is still in active development._
 
-
 This tool allows you to perform custom rigidbody optimizations on your structures. Here we cover all of the arguments and settings available for the procedure, and also how to create your custom configuration files. 
 
 # Arguments
-Only two arguments are required for the most basic usage: a path to an atomic model file, and the path to a SAXS data file:  
-`saxs_fitter <model file> <saxs file>`
+Only two arguments are required for the most basic usage: a path to a high-resolution atomic structure file, and the path to a SAXS data file:  
+`rigidbody_optimizer <structure file> <saxs file>`
 
 ## Output
-By default all output will be saved in a new `output/rigidbody/<model-name>/` folder, although this location can be changed by specifying the `--output` argument (note that the subfolder `<model-name>` will always be created). 
+By default all output will be saved in a new `output/rigidbody/<structure name>/` folder, although this location can be changed by specifying the `--output` argument (note that the subfolder `<structure name>` will always be created). 
 
 ## Configuration files
-Due to the modular nature of our optimization algorithm, you can specify your very own custom routine. This section covers the possible options for this feature. 
+Due to the modular nature of our optimization algorithm, you can specify your very own custom routine. To use such a configuration file, simply replace the path to the structure file with the path to the configuration file in the invocation: `rigidbody_optimizer <configuration file> <saxs file>`.  
+
+This section covers the possible options for this feature. 
 
 | Element            | Arguments                       | Description |
 |--------------------|----------------------------|-------------|
