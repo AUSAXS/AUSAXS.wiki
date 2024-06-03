@@ -1,4 +1,4 @@
-Recent precompiled executables are available for Windows & Linux in the [releases](https://github.com/klytje/AUSAXS/releases). If you prefer compiling the library by yourself, this is also fairly straigtforward, requiring only that `curl` is available on the system. Since the codebase is written in modern `C++20`, a recent compiler supporting this is also required. 
+Recent precompiled executables for all platforms are available in the [releases](https://github.com/klytje/AUSAXS/releases) section. If you prefer compiling the library yourself, this is also fairly straigtforward, requiring only that `curl` is available on the system. Since the codebase is written in modern `C++20`, a recent compiler supporting this is also required. 
 
 ### Linux
 1. Make sure you have the prerequisites installed  
@@ -13,16 +13,34 @@ Recent precompiled executables are available for Windows & Linux in the [release
 4. Compile your choice of executable  
 `make intensity_fitter`
 
-### Windows
-1. Make sure CURL and OpenSSL are available on your system, e.g. through vcpkg
+5. For the GUI executables, you need a few additional dependencies. 
+`sudo apt-get install libcairo2-dev libgtk-3-dev libwebp-dev`  
+`pip3 install matplotlib numpy`
 
-2. Download or clone this repository
+The Python libraries are required to use the built-in plotting tool, which is automatically invoked by the graphical interface. After installing these, you will be able to compile and use the `_gui` targets. 
+
+### Windows
+1. Make sure CURL is available on your system, e.g. through vcpkg  
+`vcpkg install curl`
+
+2. Download or clone this repository  
 `git clone https://github.com/klytje/AUSAXS.git`.
 
 3. Compile your choice of executable. Note that this is very memory-intensive with the MSVC compiler, requiring 12GB+ of available memory due to their inefficient handling of constant expressions. 
 
-### Mac
-Mac is not officially supported since I don't have a machine available for testing. You can try to follow the Linux steps with the most recent Clang compiler. Please report back if this works. 
+4. For the GUI executables, you need a few additional dependencies.
+`vcpkg install cairo libwebp`  
+
+5. We will also need `Python` and some additional packages to use the built-in plotting tool. This step can optionally be skipped by downloading the `plot.exe` program from the releases and having it available in the `PATH`, which is a compiled binary of the script.  
+`pip3 install matplotlib numpy`
+
+### MacOS
+1. Make sure both CMake and a recent compiler, e.g. Xcode, is available on your system  
+`brew install cmake`
+
+2. Follow step 2 through 4 from the Linux guide. 
+
+The GUI executables are currently not available on MacOS. 
 
 ### Dependencies
 The following are automatically fetched by CMake:
