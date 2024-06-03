@@ -13,11 +13,19 @@ Recent precompiled executables for all platforms are available in the [releases]
 4. Compile your choice of executable  
 `make intensity_fitter`
 
-5. For the GUI executables, you need a few additional dependencies. 
+5. For the GUI executables, you need a few additional dependencies.  
 `sudo apt-get install libcairo2-dev libgtk-3-dev libwebp-dev`  
 `pip3 install matplotlib numpy`
 
 The Python libraries are required to use the built-in plotting tool, which is automatically invoked by the graphical interface. After installing these, you will be able to compile and use the `_gui` targets. 
+
+### MacOS
+1. Make sure both CMake and a recent compiler, e.g. Xcode, is available on your system  
+`brew install cmake`
+
+2. Follow step 2 through 4 from the Linux guide. 
+
+The GUI executables are currently not available on MacOS. If you have some basic coding skills and a system to test it on, please consider helping implement this; see [issue #49](https://github.com/AUSAXS/AUSAXS/issues/49#issue-2330855415).  
 
 ### Windows
 1. Make sure CURL is available on your system, e.g. through vcpkg  
@@ -28,19 +36,11 @@ The Python libraries are required to use the built-in plotting tool, which is au
 
 3. Compile your choice of executable. Note that this is very memory-intensive with the MSVC compiler, requiring 12GB+ of available memory due to their inefficient handling of constant expressions. 
 
-4. For the GUI executables, you need a few additional dependencies.
+4. For the GUI executables, you need a few additional dependencies.  
 `vcpkg install cairo libwebp`  
 
 5. We will also need `Python` and some additional packages to use the built-in plotting tool. This step can optionally be skipped by downloading the `plot.exe` program from the releases and having it available in the `PATH`, which is a compiled binary of the script.  
 `pip3 install matplotlib numpy`
-
-### MacOS
-1. Make sure both CMake and a recent compiler, e.g. Xcode, is available on your system  
-`brew install cmake`
-
-2. Follow step 2 through 4 from the Linux guide. 
-
-The GUI executables are currently not available on MacOS. 
 
 ### Dependencies
 The following are automatically fetched by CMake:
