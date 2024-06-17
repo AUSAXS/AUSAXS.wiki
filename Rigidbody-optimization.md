@@ -16,26 +16,32 @@ The rest of this section covers all options for this feature.
 
 | Element            | Arguments                       | Description |
 |--------------------|----------------------------|-------------|
-|[`loop`](#loop-n) | `N` | The most basic element, the loop, loops over all following elements `N` times. Terminate the section using an `end` element. |
+|[`loop`](#loop) | `N` | The most basic element, the loop, loops over all following elements `N` times. Terminate the section using an `end` element. |
 | [`end`](#end) | | This element marks the end of a previously declared loop. 
-| [`load`](#load-pdb-saxs-splits-names) | `pdb`, `saxs`, `splits`, `names` | Load a `.pdb` and a `.dat` file into memory. |
-| [`constrain`](#constrain-first-second-iatom1-iatom2-type) | `first`, `second`, `iatom1`, `iatom2`, `type` | Impose a new restraint on the structure. |
-| [`autoconstrain`](autoconstrain-strategy) | `strategy` | Generate automatic constraints on the structure. |
-| [`parameter`](#parameter-iterations-translate-rotate-strategy-decay_strategy) | `iterations`, `translate`, `rotate`, `strategy`, `decay_strategy` | Specify how the transformation parameters should be generated. |
-| [`select`](#select-strategy) | `strategy` | Specify how to select the bodies to transform. | 
-| [`transform`](#transform-strategy) | `strategy` | Specify how to perform the transform. | 
+| [`load`](#load) | `pdb`, `saxs`, `splits`, `names` | Load a `.pdb` and a `.dat` file into memory. |
+| [`constrain`](#constrain) | `first`, `second`, `iatom1`, `iatom2`, `type` | Impose a new restraint on the structure. |
+| [`autoconstrain`](autoconstrain) | `strategy` | Generate automatic constraints on the structure. |
+| [`parameter`](#parameter) | `iterations`, `translate`, `rotate`, `strategy`, `decay_strategy` | Specify how the transformation parameters should be generated. |
+| [`select`](#select) | `strategy` | Specify how to select the bodies to transform. | 
+| [`transform`](#transform) | `strategy` | Specify how to perform the transform. | 
 | [`optimize`](#optimize) | | Optimize the structure once using the currently active strategies. |
-| [`every`](#every-n) | `N` | Perform the following elements for every `N` iterations. Terminate the section using an `end` element. 
-| [`save`](#save-path) | `path` | Save the current conformation at the specified location. If the extension is `.pdb`, a pdb file will be generated. If the extension is `.xyz`, the current conformation will be appended to the animation file. |
-| [`save_on_improve`](#save-on-improve-path) | `path` | See the `save` element for details. The save is triggered when the `optimize` element discovers a better conformation. |
+| [`every`](#every) | `N` | Perform the following elements for every `N` iterations. Terminate the section using an `end` element. 
+| [`save`](#save) | `path` | Save the current conformation at the specified location. If the extension is `.pdb`, a pdb file will be generated. If the extension is `.xyz`, the current conformation will be appended to the animation file. |
+| [`save_on_improve`](#save-on-improve) | `path` | See the `save` element for details. The save is triggered when the `optimize` element discovers a better conformation. |
 
-### `loop <N>`: 
+### loop 
+_`loop <N>`_  
+
 Start a new section which will be run `N` times. Terminate the section using the `end` element. 
 
-### `end`:
+### end
+_`end`_  
+
 Mark the end of either a `loop` or `every` element.
 
-### `load <pdb> <saxs> <splits> <names>`:
+### load
+_`load <pdb> <saxs> <splits> <names>`_  
+
 This element handles all external file imports and thus supports a few different modes.  
 At least one `load` element must contain the `saxs` argument with the path to the SAXS measurement.
 
@@ -56,19 +62,25 @@ Bodies constructed using this element can be referred to using the default names
 > [!TIP]
 > You can use relative paths from both the configuration file itself and from where the program is running. 
 
-### `constrain <first>, <second>, <iatom1>, <iatom2>, <type>`: 
+### constrain
+_`constrain <first>, <second>, <iatom1>, <iatom2>, <type>`_  
+
 Create a new constraint from body `first` to body `second`.  
 _If `iatom1` and `iatom2` are supplied:_ Create a constraint between the given carbon atoms.  
 _If `type = center_mass`:_ Create a constraint between the center-mass atoms of the two bodies.  
 _If `type = closest`:_ Create a constraint between the two closest atoms of the two bodies.  
 Note that you can use the body names for the two arguments `first` and `second`. `iatom1` and `iatom2` must be integer numbers, which you can get from e.g. PyMOL. 
 
-### `autoconstrain <strategy>`: 
+### autoconstrain
+_`autoconstrain <strategy>`_  
+
 Automatically create constraints between all bodies. 
 _If `strategy = linear`:_ Create a constraint between each sequential body at their closest point.  
 _If `strategy = volumetric`:_ Create a constraint between each pair of bodies which are in close proximity to each other.  
 
-### `parameter <iterations> <translate> <rotate> <strategy> <decay_strategy>`:
+### parameter
+_`parameter <iterations> <translate> <rotate> <strategy> <decay_strategy>`_  
+
 Specify a new generator for the transformation parameters.  
 * `iterations` argument determines the decay rate of the generator. The amplitudes of both the translatorial and rotational components will go to zero after this number of iterations.  
 * `translate` argument determines the starting amplitude of the translatorial component in angstroms.  
@@ -76,31 +88,43 @@ Specify a new generator for the transformation parameters.
 * `strategy` options: `rotate_only`, `translate_only`, `both`.  
 * `decay_strategy` options: `linear`, `exponential`
 
-### `select <strategy>`:
+### select
+_`select <strategy>`_  
+
 Specify how to select the bodies to transform.  
 Options for `strategy`:  
 &emsp;`random_body`: Select a random body to transform.  
 &emsp;`random_constraint`: Select a random constraint to transform from.  
 &emsp;`sequential`: Select each body in sequential order.  
 
-### `transform <strategy>`:
+### transform
+_`transform <strategy>`_  
+
 Specify how to apply the transformation to the bodies.  
 Options for `strategy`:  
 &emsp;`rigid_transform`: All bodies connected to the chosen body will be transformed as well.  
 &emsp;`single_transform`: Only the chosen body will be transformed. This is likely to violate other constraints on the chosen body with larger transformation paramters. 
 
-### `optimize`:
+### optimize
+_`optimize`_  
+
 Perform a single optimization using the currently specified strategies. 
 
-### `every <N>`: 
+### every
+_`every <N>`_  
+
 Start a new section which will be run once for every `N` iterations. 
 
-### `save <path>`:
+### save
+_`save <path>`_  
+
 Save the current conformation.  
 _If the extension is `pdb`:_ Save the current structure in the `pdb` format.  
 _If the extension is `xyz`:_ Append the current structure to the specified file. This is an animation format which can be played in PyMOL.  
 
-### `save_on_improve <path>`
+### save_on_improve
+_`save_on_improve <path>`_  
+
 This element is functionally identical to the `save` element, except the save will only be triggered when a `optimize` element finds a better conformation. 
 
 ## Example configuration:
