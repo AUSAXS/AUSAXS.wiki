@@ -189,8 +189,9 @@ Finally you should specify how many iterations you want through the `loop` eleme
 A sample configuration file can be seen below. 
 ```
 load {
-	path data/your_data.pdb
-	splits 5 10 15 20
+	pdb data/your_structure.pdb
+        saxs data/your_measurement.dat
+	split 5 10 15 20
 }
 autoconstrain linear
 constrain {
