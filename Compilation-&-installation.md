@@ -1,6 +1,6 @@
 Recent precompiled executables for all platforms are available in the [releases](https://github.com/klytje/AUSAXS/releases) section. 
 
-If you prefer compiling the library yourself, this is also fairly straigtforward, requiring only that `curl` is available on the system. Since the codebase is written in modern `C++20`, a recent compiler supporting this is also required. The compilation has been verified to work with GCC v11+, Clang v15+, and MSVC 2022+.
+If you prefer compiling the library yourself, this is also fairly straightforward, requiring only that `curl` is available on the system. Since the codebase is written in modern `C++20`, a recent compiler supporting this is also required. The compilation has been verified to work with GCC v11+, Clang v15+, and MSVC 2022+.
 
 ### Linux
 1. Make sure you have the prerequisites installed  
