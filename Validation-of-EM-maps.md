@@ -6,7 +6,11 @@ The program requires just two mandatory arguments: a location of a map file, and
 ## Output
 By default all output will be saved in a new `output/em_fitter/<map-name>/` folder, although this location can be changed by specifying the `--output` argument (note that the subfolder `<map-name>` will always be created). 
 
-In this folder you will find a bunch of `.plot` files. These are instructions for making plots with the custom `plot.py` Python script. Simply run the plotting script with this folder as its argument. You can optionally add the `--big` (experimental) argument for larger fonts. After you have plotted the files, you will have the three following $\chi^2$-landscape figures:
+In this folder you will find a bunch of `.plot` files. These are instructions for making plots with the custom `plot.py` Python script. Simply run the plotting script with this folder as its argument.  
+> [!TIP]
+> An experimental `--big` option can be used larger fonts in the plotting tool. 
+
+After you have plotted the files, you will have the three following $\chi^2$-landscape figures:
 - **chi2_evaluated_points_full**: This figure shows the full $\chi^2$-landscape for the entire range of scanned threshold values. 
 - **chi2_evaluated_points_limited**: This figure shows the same range as the first, but with very high- $\chi^2$ points removed. This is done so the more interesting low- $\chi^2$ range can better be visualized. A rolling average is performed, as shown by the solid red line. This average is also the basis for checking for the presence of more local minima. All minima are shown with a dashed vertical red line. You can find dummy models for each of these minima in the `models` folder.
 - **chi2_near_minimum**: This figure shows the area near the absolute minimum, sampled with the smallest step-size possible for your map. Shown are also the mean and standard deviation of the entire range. This mean is the reported average $\chi^2$ value, $\bar{\chi}^2$. The blue dot is just the interpolated $\chi^2$ value from earlier, and may thus often be somewhat higher/lower in value than the rest of the plot. 
@@ -19,12 +23,18 @@ Beyond these landscape plots, you will also find the four figures:
 - **log**: A nicer figure combining the fit and residuals into one, with a linear x-axis. 
 - **loglog**: Same as before, but with a logarithmic x-axis. 
 
-You will also find a copy of the *used* parts of the original scattering data file, along with a `fit.fit` file. Both files are compatible with the plotting utility from the `ATSAS` package. The other text file is the `report.txt`, which contains information about the fit itself. Here you will find the actual parameter values, along with the fitted threshold value and the $\chi^2$. 
+You will also find a copy of the *used* parts of the original scattering data file, along with a `fit.fit` file. The other text file is the `report.txt`, which contains information about the fit itself. Here you will find the actual parameter values, along with the fitted threshold value and the $\chi^2$. 
+
+> [!TIP]
+> The `.fit` and `.scat` files are both compatible with the plotting utility from the ATSAS package. 
 
 Finally you will also find the `model.pdb` file, which contains the dummy structure. Note that if your map is very big, this file may be split into several numerated parts. 
 
 ## Graphical user interface
 We have developed a custom GUI using [elements](https://github.com/cycfi/elements) supporting the most common options. If you prefer to use a visual interface, simply download and run the executable from the latest [release](https://github.com/klytje/AUSAXS/releases). If you do use this, you can skip over the next section on the command-line arguments. 
+
+> [!NOTE]
+> Not all options are available through this interface. 
 
 ## Arguments
 Arguments are handled by [CLI11](https://github.com/CLIUtils/CLI11). You can see a list of available arguments by providing the `--help` argument. 
@@ -55,15 +65,24 @@ The most useful options beyond the arguments from the argument list are
 | `format` | Set the format of the outputted figures. |
 
 ### q-range
-The two arguments `--qmin` and `--qmax` specifies the range of q-values used for the fit. Any data points outside this range in the scattering files will be discarded. 
+The two arguments `--qmin` and `--qmax` specifies the range of q-values used for the fit. Any data points outside this range in the scattering files will be discarded. The default range is $[0.001,\ 0.5]\ Å^{-1}$. 
+
+> [!IMPORTANT]
+> The lower and upper limits are $[0.001,\ 1]\ Å^{-1}$. Values outside this range are currently not supported. 
 
 ### level-range
 The two arguments `--levelmin` and `--levelmax` specifies the range of threshold values in terms of the RMS. This is the same levels as those used by e.g. PyMOL, meaning you can use PyMOL for estimating the bounds, and then apply them with these two arguments. Note that the evaluation of higher threshold values are significantly faster than smaller values, meaning the choice of `--levelmin` has a way higher impact on the performance than `--levelmax`. 
+
+> [!WARNING]
+> Using too small threshold values may result in the calculations never finishing. Only go below the default limits if you are absolutely certain that you need to.
 
 ### Map sampling frequency
 The argument `--frequency` determines how often dummy atoms will be sampled from the grid intrinsic in the map. A value of `2` means that only every second grid point along each axis is used, effectively reducing the size of the dummy model by a factor 8. For somewhat larger high-resolution maps, using `--frequency 2` may be enough for a decent quick fit. 
 
 Note that since this sampling frequency directly relates to the information content in the dummy model, using higher values introduces more noise to the $\chi^2$-landscape. 
+
+> [!TIP]
+> This option is very useful for reducing computation times when combined with low threshold values where the decreased information content does not really matter. 
 
 ### To hydrate or not to hydrate
 By default all dummy structures are hydrated. While our hydration algorithm runs in linear time, it will have a small impact on the runtime. If you believe your structure does not need a hydration layer, this feature can be disabled by adding the `--no-hydrate` argument.
