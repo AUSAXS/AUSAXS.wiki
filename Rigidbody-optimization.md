@@ -16,18 +16,18 @@ The rest of this section covers all options for this feature.
 
 | Element            | Arguments                       | Description |
 |--------------------|----------------------------|-------------|
-|`loop` | `N` | The most basic element, the loop, loops over all following elements `N` times. Terminate the section using an `end` element. |
-| `end` | | This element marks the end of a previously declared loop. 
-| `load` | `pdb`, `saxs`, `splits`, `names` | Load a `.pdb` and a `.dat` file into memory. |
-| `constrain` | `first`, `second`, `iatom1`, `iatom2`, `type` | Impose a new restraint on the structure. |
-| `autoconstrain` | `strategy` | Generate automatic constraints on the structure. |
-| `parameter` | `iterations`, `translate`, `rotate`, `strategy`, `decay_strategy` | Specify how the transformation parameters should be generated. |
-| `select` | `strategy` | Specify how to select the bodies to transform. | 
-| `transform` | `strategy` | Specify how to perform the transform. | 
-| `optimize` | | Optimize the structure once using the currently active strategies. |
-| `every` | `N` | Perform the following elements for every `N` iterations. Terminate the section using an `end` element. 
-| `save` | `path` | Save the current conformation at the specified location. If the extension is `.pdb`, a pdb file will be generated. If the extension is `.xyz`, the current conformation will be appended to the animation file. |
-| `save_on_improve` | `path` | See the `save` element for details. The save is triggered when the `optimize` element discovers a better conformation. |
+|[`loop`](#loop-n) | `N` | The most basic element, the loop, loops over all following elements `N` times. Terminate the section using an `end` element. |
+| [`end`](#end) | | This element marks the end of a previously declared loop. 
+| [`load`](#load-pdb-saxs-splits-names) | `pdb`, `saxs`, `splits`, `names` | Load a `.pdb` and a `.dat` file into memory. |
+| [`constrain`](#constrain-first-second-iatom1-iatom2-type) | `first`, `second`, `iatom1`, `iatom2`, `type` | Impose a new restraint on the structure. |
+| [`autoconstrain`](autoconstrain-strategy) | `strategy` | Generate automatic constraints on the structure. |
+| [`parameter`](#parameter-iterations-translate-rotate-strategy-decay_strategy) | `iterations`, `translate`, `rotate`, `strategy`, `decay_strategy` | Specify how the transformation parameters should be generated. |
+| [`select`](#select-strategy) | `strategy` | Specify how to select the bodies to transform. | 
+| [`transform`](#transform-strategy) | `strategy` | Specify how to perform the transform. | 
+| [`optimize`](#optimize) | | Optimize the structure once using the currently active strategies. |
+| [`every`](#every-n) | `N` | Perform the following elements for every `N` iterations. Terminate the section using an `end` element. 
+| [`save`](#save-path) | `path` | Save the current conformation at the specified location. If the extension is `.pdb`, a pdb file will be generated. If the extension is `.xyz`, the current conformation will be appended to the animation file. |
+| [`save_on_improve`](#save-on-improve-path) | `path` | See the `save` element for details. The save is triggered when the `optimize` element discovers a better conformation. |
 
 ### `loop <N>`: 
 Start a new section which will be run `N` times. Terminate the section using the `end` element. 
@@ -100,7 +100,7 @@ Save the current conformation.
 _If the extension is `pdb`:_ Save the current structure in the `pdb` format.  
 _If the extension is `xyz`:_ Append the current structure to the specified file. This is an animation format which can be played in PyMOL.  
 
-### `save_on_improvement <path>`
+### `save_on_improve <path>`
 This element is functionally identical to the `save` element, except the save will only be triggered when a `optimize` element finds a better conformation. 
 
 ## Example configuration:
