@@ -27,7 +27,7 @@ The rest of this section covers all options for this feature.
 | [`optimize`](#optimize) | | Optimize the structure once using the currently active strategies. |
 | [`every`](#every) | `N` | Perform the following elements for every `N` iterations. Terminate the section using an `end` element. 
 | [`save`](#save) | `path` | Save the current conformation at the specified location. If the extension is `.pdb`, a pdb file will be generated. If the extension is `.xyz`, the current conformation will be appended to the animation file. |
-| [`save_on_improve`](#save-on-improve) | `path` | See the `save` element for details. The save is triggered when the `optimize` element discovers a better conformation. |
+| [`save_on_improve`](#save_on_improve) | `path` | See the `save` element for details. The save is triggered when the `optimize` element discovers a better conformation. |
 
 ---
 
