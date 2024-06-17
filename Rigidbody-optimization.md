@@ -74,19 +74,26 @@ Bodies constructed using this element can be referred to using the default names
 _`constrain <first>, <second>, <iatom1>, <iatom2>, <type>`_  
 
 Create a new constraint from body `first` to body `second`.  
-_If `iatom1` and `iatom2` are supplied:_ Create a constraint between the given carbon atoms.  
-_If `type = center_mass`:_ Create a constraint between the center-mass atoms of the two bodies.  
-_If `type = closest`:_ Create a constraint between the two closest atoms of the two bodies.  
+- _If `iatom1` and `iatom2` are supplied:_ Create a constraint between the given carbon atoms.  
+- _If `type = center_mass`:_ Create a constraint between the center-mass atoms of the two bodies.  
+- _If `type = closest`:_ Create a constraint between the two closest atoms of the two bodies.  
+
 Note that you can use the body names for the two arguments `first` and `second`. `iatom1` and `iatom2` must be integer numbers, which you can get from e.g. PyMOL. 
+
+> [!NOTE]
+> Remember you can always chain any number of elements to constrain your system just the way you want!
 
 ---
 
 ### autoconstrain
 _`autoconstrain <strategy>`_  
 
-Automatically create constraints between all bodies. 
+Automatically create constraints between all bodies.  
 _If `strategy = linear`:_ Create a constraint between each sequential body at their closest point.  
 _If `strategy = volumetric`:_ Create a constraint between each pair of bodies which are in close proximity to each other.  
+
+> [!TIP]
+> This element is extremely useful for quickly generating constraints for simple systems. 
 
 ---
 
@@ -99,6 +106,9 @@ Specify a new generator for the transformation parameters.
 * `rotate` argument determines the starting amplitude of the rotational component in radians.  
 * `strategy` options: `rotate_only`, `translate_only`, `both`.  
 * `decay_strategy` options: `linear`, `exponential`
+
+> [!TIP]
+> A good strategy is to start with big movements and then gradually decrease their amplitude. 
 
 ---
 
@@ -121,12 +131,18 @@ Options for `strategy`:
 &emsp;`rigid_transform`: All bodies connected to the chosen body will be transformed as well.  
 &emsp;`single_transform`: Only the chosen body will be transformed. This is likely to violate other constraints on the chosen body with larger transformation paramters. 
 
+> [!NOTE]
+> Typically you want to combine the `single_transform` with smaller transformations, or limit it to only rotations. 
+
 ---
 
 ### optimize
 _`optimize`_  
 
 Perform a single optimization using the currently specified strategies. 
+
+> [!NOTE]
+> This is the main element of the entire script. Every time this element is activated, one optimization step is run. You essentially always want this inside a `loop` element. 
 
 ---
 
@@ -135,14 +151,20 @@ _`every <N>`_
 
 Start a new section which will be run once for every `N` iterations. 
 
+> [!NOTE]
+> This is useful for keeping track of the optimization progress without being overwhelmed. You can combine this with e.g. the `save` element to regularly see the optimization progress. 
+
 ---
 
 ### save
 _`save <path>`_  
 
 Save the current conformation.  
-_If the extension is `pdb`:_ Save the current structure in the `pdb` format.  
-_If the extension is `xyz`:_ Append the current structure to the specified file. This is an animation format which can be played in PyMOL.  
+- _If the extension is `pdb`:_ Save the current structure in the `pdb` format.  
+- _If the extension is `xyz`:_ Append the current structure to the specified file. This is an animation format which can be played in PyMOL.  
+
+> [!NOTE]
+> To avoid continually overwriting the same file, an automatic counter is appended to the filename for `pdb` files. 
 
 ---
 
