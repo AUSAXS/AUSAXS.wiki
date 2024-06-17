@@ -18,7 +18,7 @@ This section covers the possible options for this feature.
 |--------------------|----------------------------|-------------|
 |`loop` | `N` | The most basic element, the loop, loops over all following elements `N` times. Terminate the section using an `end` element. |
 | `end` | | This element marks the end of a previously declared loop. 
-| `load` | `path`, `splits`, `names` | Load a `.pdb` file into memory and prepare it for optimization. |
+| `load` | `pdb`, `saxs`, `splits`, `names` | Load a `.pdb` and a `.dat` file into memory. |
 | `constrain` | `first`, `second`, `iatom1`, `iatom2`, `type` | Impose a new restraint on the structure. |
 | `autoconstrain` | `strategy` | Generate automatic constraints on the structure. |
 | `parameter` | `iterations`, `translate`, `rotate`, `strategy`, `decay_strategy` | Specify how the transformation parameters should be generated. |
@@ -35,12 +35,26 @@ Start a new section which will be run `N` times. Terminate the section using the
 ### `end`:
 Mark the end of either a `loop` or `every` element.
 
-### `load <paths> <splits> <names>`:
-_Single path_: Load the given structure into memory and prepare it for optimization. The structure will be split into multiple bodies at the atomic indices defined by `splits`.  
-_Multiple paths_: Load each structure as a separate body. The `splits` argument will be ignored in this case. 
+### `load <pdb> <saxs> <splits> <names>`:
+This element handles all external file imports and thus supports a few different modes.  
+At least one `load` element must contain the `saxs` argument with the path to the SAXS measurement.
+
+_Single file_: 
+- If `pdb` is a single path and no `split` is given, the entire structure is loaded as a single body. 
+- If `pdb` is a single path and `split = chain`, the structure is split into multiple bodies based on their chainID. 
+- If `pdb` is a single path and `split` is a list of indices, the structure is split into multiple bodies at these indices. 
+
+_Wildcards_: 
+- If `pdb` is a single path containing the character `%`, it is interpreted as a wildcard. 
+&emsp;_Example_: Say you want to load the three files `file01.pdb`, `file02.pdb`, and `file03.pdb`. Then you can use `load file%%.pdb` to load them all.
+
+_Multiple files_: 
+- If `pdb` is a list of paths, the `split` argument is ignored and each structure is loaded as a separate body. 
+
 Bodies constructed using this element can be referred to using the default names `bx`, where `x` is a simple counter starting at `1`. Alternatively if the `names` argument is supplied, they can be referred to using those.  
-_Wildcards_: You can use `%` to denote the position of a number to efficiently load many files with similar names.  
-&emsp;_Example_: Say you want to load the three files `file01.pdb`, `file02.pdb`, and `file03.pdb`. Then you can use `load file%%.pdb` to load them all. 
+
+> [!TIP]
+> You can use relative paths from both the configuration file itself and from where the program is running. 
 
 ### `constrain <first>, <second>, <iatom1>, <iatom2>, <type>`: 
 Create a new constraint from body `first` to body `second`.  
