@@ -29,15 +29,21 @@ The rest of this section covers all options for this feature.
 | [`save`](#save) | `path` | Save the current conformation at the specified location. If the extension is `.pdb`, a pdb file will be generated. If the extension is `.xyz`, the current conformation will be appended to the animation file. |
 | [`save_on_improve`](#save-on-improve) | `path` | See the `save` element for details. The save is triggered when the `optimize` element discovers a better conformation. |
 
+---
+
 ### loop 
 _`loop <N>`_  
 
 Start a new section which will be run `N` times. Terminate the section using the `end` element. 
 
+---
+
 ### end
 _`end`_  
 
 Mark the end of either a `loop` or `every` element.
+
+---
 
 ### load
 _`load <pdb> <saxs> <splits> <names>`_  
@@ -60,7 +66,9 @@ _Multiple files_:
 Bodies constructed using this element can be referred to using the default names `bx`, where `x` is a simple counter starting at `1`. Alternatively if the `names` argument is supplied, they can be referred to using those.  
 
 > [!TIP]
-> You can use relative paths from both the configuration file itself and from where the program is running. 
+> You can use relative paths starting from both the configuration file itself and from where the program is running. 
+
+---
 
 ### constrain
 _`constrain <first>, <second>, <iatom1>, <iatom2>, <type>`_  
@@ -71,12 +79,16 @@ _If `type = center_mass`:_ Create a constraint between the center-mass atoms of 
 _If `type = closest`:_ Create a constraint between the two closest atoms of the two bodies.  
 Note that you can use the body names for the two arguments `first` and `second`. `iatom1` and `iatom2` must be integer numbers, which you can get from e.g. PyMOL. 
 
+---
+
 ### autoconstrain
 _`autoconstrain <strategy>`_  
 
 Automatically create constraints between all bodies. 
 _If `strategy = linear`:_ Create a constraint between each sequential body at their closest point.  
 _If `strategy = volumetric`:_ Create a constraint between each pair of bodies which are in close proximity to each other.  
+
+---
 
 ### parameter
 _`parameter <iterations> <translate> <rotate> <strategy> <decay_strategy>`_  
@@ -88,6 +100,8 @@ Specify a new generator for the transformation parameters.
 * `strategy` options: `rotate_only`, `translate_only`, `both`.  
 * `decay_strategy` options: `linear`, `exponential`
 
+---
+
 ### select
 _`select <strategy>`_  
 
@@ -97,6 +111,8 @@ Options for `strategy`:
 &emsp;`random_constraint`: Select a random constraint to transform from.  
 &emsp;`sequential`: Select each body in sequential order.  
 
+---
+
 ### transform
 _`transform <strategy>`_  
 
@@ -105,15 +121,21 @@ Options for `strategy`:
 &emsp;`rigid_transform`: All bodies connected to the chosen body will be transformed as well.  
 &emsp;`single_transform`: Only the chosen body will be transformed. This is likely to violate other constraints on the chosen body with larger transformation paramters. 
 
+---
+
 ### optimize
 _`optimize`_  
 
 Perform a single optimization using the currently specified strategies. 
 
+---
+
 ### every
 _`every <N>`_  
 
 Start a new section which will be run once for every `N` iterations. 
+
+---
 
 ### save
 _`save <path>`_  
@@ -122,10 +144,14 @@ Save the current conformation.
 _If the extension is `pdb`:_ Save the current structure in the `pdb` format.  
 _If the extension is `xyz`:_ Append the current structure to the specified file. This is an animation format which can be played in PyMOL.  
 
+---
+
 ### save_on_improve
 _`save_on_improve <path>`_  
 
 This element is functionally identical to the `save` element, except the save will only be triggered when a `optimize` element finds a better conformation. 
+
+---
 
 ## Example configuration:
 First you must specify the structure to transform through the `load` element. Afterwards you can impose constraints on the loaded structure, either through the manual `constrain` elements or the automatic `autoconstrain`.  
