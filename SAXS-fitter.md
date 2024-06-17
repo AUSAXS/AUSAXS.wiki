@@ -1,3 +1,5 @@
+_**Notice**: This tool is still in active development._
+
 With this tool you can fit your high-resolution models to measured SAXS data. Here we will cover all of the arguments and settings which are available for the fitting procedure. 
 The program requires just two mandatory arguments: a path to an atomic model file, and the path to a SAXS data file:
 `saxs_fitter <model file> <saxs file>`
