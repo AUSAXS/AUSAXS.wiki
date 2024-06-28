@@ -8,7 +8,7 @@ By default all output will be saved in a new `output/em_fitter/<map-name>/` fold
 
 In this folder you will find a bunch of `.plot` files. These are instructions for making plots with the custom `plot.py` Python script. Simply run the plotting script with this folder as its argument.  
 > [!TIP]
-> An experimental `--big` option can be used larger fonts in the plotting tool. 
+> An experimental `--big` argument can be supplied to the plot command to use bigger font sizes: `plot --big <folder>`. 
 
 After you have plotted the files, you will have the three following $\chi^2$-landscape figures:
 - **chi2_evaluated_points_full**: This figure shows the full $\chi^2$-landscape for the entire range of scanned threshold values. 
@@ -23,7 +23,7 @@ Beyond these landscape plots, you will also find the four figures:
 - **log**: A nicer figure combining the fit and residuals into one, with a linear x-axis. 
 - **loglog**: Same as before, but with a logarithmic x-axis. 
 
-You will also find a copy of the *used* parts of the original scattering data file, along with a `fit.fit` file. The other text file is the `report.txt`, which contains information about the fit itself. Here you will find the actual parameter values, along with the fitted threshold value and the $\chi^2$. 
+You will also find a copy of the original scattering data file, possibly truncated at low and high *q* depending on the options. The `ausaxs.fit` file contains the fitted scattering profile, evaluated at the same *q* points as the data file. The other text file is the `report.txt`, which contains information about the fit itself. Here you will find the actual parameter values, along with the fitted threshold value and the $\chi^2$. 
 
 > [!TIP]
 > The `.fit` and `.scat` files are both compatible with the plotting utility from the ATSAS package. 
