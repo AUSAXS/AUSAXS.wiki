@@ -48,7 +48,7 @@ The histogram manager is responsible for both calculating and Fourier transformi
 > To mimic the CRYSOL method, use `saxs_fitter <model file> <saxs file> --hm hmmtffx --fit-excluded-volume`
 
 ### Settings file
-The settings file is a handy tool for setting new default values. All arguments (and even some additional options) can be set in this file, and then automatically be used in future runs. The directory containing the 
+The settings file is a handy tool for setting new default values. All arguments (and even some additional options) can be set in this file, and then automatically be used in future runs. By default the directory containing the atomic model file is scanned for a `settings.txt` file, which will be parsed and used if found. 
 
 The most useful options beyond the arguments from the argument list are:
 |  Name  | Description |
