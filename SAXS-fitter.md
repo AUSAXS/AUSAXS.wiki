@@ -6,7 +6,7 @@ The program requires just two mandatory arguments: a path to an atomic model fil
 ## Output
 By default all output will be saved in a new `output/saxs_fitter/<model-name>/` folder, although this location can be changed by specifying the `--output` argument (note that the subfolder `<model-name>` will always be created). 
 In this folder you will find three files: 
-- **\<model-name\>.scat**: A copy of the original SAXS data file, potentially scaled to different units. 
+- **\<model-name\>.scat**: A copy of the original SAXS data file, potentially truncated and scaled to different units. 
 - **ausaxs.fit**: A data file containing the fitted curve evaluated at the same `q`-values as the input SAXS data file. 
 - **report.txt**: A short report containing the most important information from the fit. Here you will find: 
 	- *Fevals*: The number of function evaluations.
