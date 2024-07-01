@@ -33,7 +33,7 @@ Arguments are handled by [CLI11](https://github.com/CLIUtils/CLI11). You can see
 |`--fit-excluded-volume` | Enable excluded volume fitting | The scattering contribution of the excluded volume will be fitted. |
 |`--hm` | Select a histogram manager | Select a different total scattering calculator. See below for more information. |
 |`--no-exit-on-unknown-atom` | Do not exit when an unknown atom is encountered | Usually the program terminates if an unknown atom is found, since the charge cannot be correctly determined. If you would like to proceed anyway, supply this argument. |
-|`--no-implicit-hydrogens` | Account for implicit hydrogens | By default structural information on all compounds are automatically downloaded from the RCSB database and used to select the correct form factor for each atom despite a lack of explicit hydrogens. Use this argument to disable this feature. |
+|`--no-implicit-hydrogens` | Do not account for implicit hydrogens | By default structural information on all compounds are automatically downloaded from the RCSB database and used to select the correct form factor for each atom despite a lack of explicit hydrogens. Use this argument to disable this feature. |
 
 ### Histogram manager
 The histogram manager is responsible for both calculating and Fourier transforming the distance histograms. There are multiple options available for this setting.
