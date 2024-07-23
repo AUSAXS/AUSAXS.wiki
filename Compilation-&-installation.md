@@ -17,7 +17,7 @@ If you prefer compiling the library yourself, this is also fairly straightforwar
 
 5. For the GUI executables, you need a few additional dependencies.  
 `sudo apt-get install libcairo2-dev libgtk-3-dev libwebp-dev`  
-`pip3 install matplotlib numpy`
+`pip3 install matplotlib numpy scipy`
 
 The Python libraries are required to use the built-in plotting tool, which is automatically invoked by the graphical interface. After installing these, you will be able to compile and use the `_gui` targets. 
 
@@ -42,7 +42,7 @@ The GUI executables are currently not available on MacOS. If you have some basic
 `vcpkg install cairo libwebp`  
 
 5. We will also need `Python` and some additional packages to use the built-in plotting tool. This step can optionally be skipped by downloading the `plot.exe` program from the releases and having it available in the `PATH`, which is a compiled binary of the script.  
-`pip3 install matplotlib numpy`
+`pip3 install matplotlib numpy scipy`
 
 ### Dependencies
 The following are automatically fetched by CMake:
