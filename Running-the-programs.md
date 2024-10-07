@@ -1,4 +1,3 @@
-# Running the programs
 Getting our programs to run on some platforms can be somewhat tricky. Please refer to the following if you encounter any issues. 
 
 ## Windows
