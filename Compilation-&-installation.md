@@ -9,11 +9,11 @@ If you prefer compiling the library yourself, this is also fairly straightforwar
 2. Clone this repository  
 `git clone https://github.com/klytje/AUSAXS.git`.
 
-3. Run the build command  
-`make build`
+3. Run the build command from the root directory  
+`cmake -B build -S . -DCMAKE_BUILD_TYPE=Release`
 
 4. Compile your choice of executable  
-`make intensity_fitter`
+`cmake --build build --target saxs_fitter em_fitter`
 
 5. For the GUI executables, you need a few additional dependencies.  
 `sudo apt-get install libcairo2-dev libgtk-3-dev libwebp-dev`  
