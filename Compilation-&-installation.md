@@ -13,7 +13,7 @@ If you prefer compiling the library yourself, this is also fairly straightforwar
 `cmake -B build -S . -DCMAKE_BUILD_TYPE=Release`
 
 4. Compile your choice of executable  
-`cmake --build build --target saxs_fitter em_fitter -jX`
+`cmake --build build --target saxs_fitter em_fitter -jX`  
 where X is the number of worker threads.
 
 5. For the GUI executables, you need a few additional dependencies.  
