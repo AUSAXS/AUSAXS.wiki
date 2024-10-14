@@ -8,4 +8,24 @@ To convert a `.plot` file to an actual image, simply do the following:
 
 The script also takes an optional argument specifying the path. It will iteratively search through nested folders for `.plot` files. 
 
+> [!NOTE]
+> The script only recurses 3 folders deep, and skips folders with more than 30 items for safety.
+
 ## Customizing the plots
+Minor modifications can easily be made on the plots. To understand how, we first have to understand the file format itself.  
+
+The file itself contains a number of curve data sections, each starting with an identifier. A typical curve is stored as:
+
+```
+PlotDataset
+x1 y1 yerr1
+x2 y2 yerr2
+...
+
+PlotOptions
+color tab:orange
+logx 1
+logy 0
+...
+```
+Here, the `PlotDataset` section contains the data itself, while the `PlotOptions` section contains information on how it should be plotted.
