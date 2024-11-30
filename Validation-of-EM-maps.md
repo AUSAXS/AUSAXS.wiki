@@ -21,10 +21,10 @@ Beyond these landscape plots, you will also find the four figures:
 - **log**: A nicer figure combining the fit and residuals into one, with a linear x-axis. 
 - **loglog**: Same as before, but with a logarithmic x-axis. 
 
-You will also find a copy of the original scattering data file, possibly truncated at low and high *q* depending on the options. The `ausaxs.fit` file contains the fitted scattering profile, evaluated at the same *q* points as the data file. The other text file is the `report.txt`, which contains information about the fit itself. Here you will find the actual parameter values, along with the fitted threshold value and the $\chi^2$. 
+You will also find a copy of the original scattering data file, possibly truncated at low and high *q* depending on the options. The `ausaxs.fit` file contains both the data and the fitted scattering profile. The other text file is the `report.txt`, which contains information about the fit itself. Here you will find the actual parameter values, along with the fitted threshold value and the $\chi^2$. 
 
 > [!TIP]
-> The `.fit` and `.scat` files are both compatible with the plotting utility from the ATSAS package. 
+> The `.fit` file is compatible with the plotting utility from the ATSAS package. 
 
 Finally you will also find the `model.pdb` file, which contains the dummy structure. Note that if your map is very big, this file may be split into several numerated parts. 
 
@@ -43,6 +43,7 @@ Arguments are handled by [CLI11](https://github.com/CLIUtils/CLI11). You can see
 |`-o`, `--output`    | Set output directory       | Set the path to the output directory |
 |`-t`, `--threads`   | Set the number of threads  | Use this to limit the number of threads. By default all but one thread available on the system will be used. |
 |`--quiet`           | Disbale optional information | No optional progress information will be printed to the console. |
+| `-u`, `--unit`     | Set the data q unit        | Change the unit of the data. Note that this is assumed to be Angstrom by default. | 
 | `--qmin`           | Set minimum q              | q-points in scattering data less than this value will be ignored. |
 | `--qmax`           | Set maximum q              | q-points in scattering data larger than this value will be ignored. |
 | `--levelmin`       | Set minimum RMS-level      | This determines the minimum threshold level used in the fit. |
@@ -83,7 +84,7 @@ Note that since this sampling frequency directly relates to the information cont
 > This option is very useful for reducing computation times when combined with low threshold values where the decreased information content does not really matter. 
 
 ### To hydrate or not to hydrate
-By default all dummy structures are hydrated. While our hydration algorithm runs in linear time, it will have a small impact on the runtime. If you believe your structure does not need a hydration layer, this feature can be disabled by adding the `--no-hydrate` argument.
+By default all dummy structures are hydrated. While our hydration algorithm runs in linear time, it will have a small impact on the runtime. If you believe your structure does not need a hydration layer, this feature can be disabled by adding the `--no-hydrate` argument. Note that we have found the addition of this shell to essentially always be necessary, so you should only disable this feature if you are absolutely sure you do not need it. 
 
 ### Using dynamic weights
 By default all dummy atoms are weighted with the same value of unity. If you would instead like to use the density information from the map itself as weights instead, you can supply the `--dynamic-weights` argument. Note that with dynamic weights low-density noise does not contribute significantly to the scattering profile, and will thus sometimes be included in the optimized structure. See the article for more details on this. 
