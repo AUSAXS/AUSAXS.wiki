@@ -20,6 +20,13 @@ Running the `plot.py` python script in this folder will generate two figures:
 
 See e.g. the [plotting documentation](https://github.com/AUSAXS/AUSAXS/wiki/Plotting-scripts) for more information on this step. 
 
+## Graphical user interface
+
+We have developed a custom GUI using [elements](https://github.com/cycfi/elements) supporting the most common options. If you prefer to use a visual interface, simply download and run the executable from the latest [release](https://github.com/klytje/AUSAXS/releases). If you do use this, you can skip over the next section on the command-line arguments.
+
+> [!NOTE]
+> Not all options are available through this interface.
+
 ## Arguments
 Arguments are handled by [CLI11](https://github.com/CLIUtils/CLI11). You can see a list of available arguments by providing the `--help` argument.  
 
@@ -65,43 +72,29 @@ As an example, `saxs_fitter <data> <pdb> exv --model grid --fit solv --keep data
 |`-w`, `--width`     | Set grid width             | Change the grid width for the `grid` model. Note that this can be set independently of the `grid --width` argument, though this must always be an integer multiple of that one. |
 |`--save`            | Save excluded volume       | Save the excluded volume as a `PDB` file. This will only work with the `grid` model. |
 
+The excluded volume model is responsible for both calculating and Fourier transforming the distance histograms. There are multiple options available for this setting.
+
+* `simple`: The default 'simple' model, which treats all atoms as being completely equivalent. This is usually a good approximation for performing quick fits. 
+
+* `fraser`: The Gaussian sphere-based model, as proposed by [Fraser _et al._](https://doi.org/10.1107/S0021889878014296) and first implemented in `CRYSOL`. This model uses both explicit atomic and excluded volume form factors, with the latter occupying the same positions as the real atoms. Note that this approach is equivalent to that of `CRYSOL`, `Pepsi-SAXS`, and `FoXS`. 
+
+* `grid`: The grid-based model, where the excluded volume is modeled as a continuous grid. This also uses explicit atomic form factors, though the grid cells share a single excluded volume form factor. 
+
+For more information regarding how each method is fitted, see the main `AUSAXS` article. 
+
 ### `solv` group
 | Argument           | Name                       | Description |
 |--------------------|----------------------------|-------------|
-|`-m`, `--model`           | Set solvation shell model  | Change the model used to generate the hydration shell. Currently this should not be changed |
-|`--`           | Set excluded volume model  | Change the excluded volume model. More information on these can be found at the end of this table. |
-
+|`-m`, `--model`     | Set hydration shell model  | Change the model used to generate the hydration shell. Currently this should not be changed |
+|`--keep`            | Keep hydration molecules   | Keep the hydration molecules present in the structure file. Note that this will cause no further hydration molecules to be generated. |
+|`--no-fit`          | Disable shell fitting      | Do not fit the scattering power of the hydration shell. Note that this should currently always be enabled, as the model cannot be coupled to any physical constants. |
 
 ### `hydrogens` group
 | Argument           | Name                       | Description |
 |--------------------|----------------------------|-------------|
-|`--no-implicit-hydrogens` | Do not account for implicit hydrogens | By default structural information on all compounds are automatically downloaded from the RCSB database and used to select the correct form factor for each atom despite a lack of explicit hydrogens. Use this argument to disable this feature. |
+|`--keep`            | Keep explicit hydrogens    | Keep the explicit hydrogens present in the structure file instead of accounting for them implicitly. This will also switch the excluded volume tables to a version containing non-zero hydrogen volumes. | 
 
 ### `grid` group
 | Argument           | Name                       | Description |
 |--------------------|----------------------------|-------------|
-
-### Histogram manager
-The histogram manager is responsible for both calculating and Fourier transforming the distance histograms. There are multiple options available for this setting.
-
-* `hmmt`: The default value is the HistogramManagerMultiThreaded (hmmt), which utilizes multiple threads to evaluate the distance histogram. This histogram is decomposed into a atomic and solvent partial histograms to allow for scaling the latter with a fitting parameter. The excluded volume is implicitly included by subtracting the total charge of the displaced solvent from the atoms. 
-
-* `hmmtffx`: This is shorthand for explicit form factors, meaning that the atomic histogram from before is now further decomposed into contributions from individual atomic pairs. The excluded volume is represented by dummy atoms occupying the same positions as the real atoms. This allows us to later scale the excluded volumes of the structure with a fitting parameter. Note that this approach is equivalent to that of CRYSOL. 
-
-* `hmmtffgs`: This is shorthand for a grid-based excluded volume, with a separate surface. Instead of occupying the atomic positions, the excluded volume is now represented by a grid superposed onto the structure. Every atom is then expanded as a sphere with a radius equal to their van der Waals radii, thus occupying all nearby grid cells. All occupied cells are then converted to excluded volume dummy atoms, split into an interior and exterior part. The exterior part can then be scaled with a fitting parameter, while the interior is untouched. As in the CRYSOL method, the atomic contribution is split into individual atomic pairs. 
-
-> [!TIP]
-> To mimic the CRYSOL method, use `saxs_fitter <model file> <saxs file> --hm hmmtffx --fit-excluded-volume`
-
-### Settings file
-The settings file is a handy tool for setting new default values. All arguments (and even some additional options) can be set in this file, and then automatically be used in future runs. By default the directory containing the atomic model file is scanned for a `settings.txt` file, which will be parsed and used if found. 
-
-The most useful options beyond the arguments from the argument list are:
-|  Name  | Description |
-|--------|-------------|
-| `skip` | Skip the first N entries in the SAXS data file. |
-| `format` | Set the format of the outputted figures. |
-
-### q-range
-The two arguments `--qmin` and `--qmax` specifies the range of q-values used for the fit. Any data points outside this range in the scattering files will be discarded. 
-
+|`-w`, `--width`     | Set the grid width         | Set the grid cell width. This will have a major impact on everything relying on the grid, including the hydration model, the volume calculations, and the grid-based excluded volume. | 
