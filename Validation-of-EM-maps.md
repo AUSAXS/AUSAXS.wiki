@@ -6,9 +6,7 @@ The program requires just two mandatory arguments: a location of a map file, and
 ## Output
 By default all output will be saved in a new `output/em_fitter/<map-name>/` folder, although this location can be changed by specifying the `--output` argument (note that the subfolder `<map-name>` will always be created). 
 
-In this folder you will find a bunch of `.plot` files. These are instructions for making plots with the custom `plot.py` Python script. Simply run the plotting script with this folder as its argument.  
-> [!TIP]
-> An experimental `--big` argument can be supplied to the plot command to use bigger font sizes: `plot --big <folder>`. 
+In this folder you will find a bunch of `.plot` files. These are instructions for making plots with the custom `plot.py` Python script. Simply run the plotting script with this folder as its argument. See e.g. the [plotting documentation](https://github.com/AUSAXS/AUSAXS/wiki/Plotting-scripts) for more information. 
 
 After you have plotted the files, you will have the three following $\chi^2$-landscape figures:
 - **chi2_evaluated_points_full**: This figure shows the full $\chi^2$-landscape for the entire range of scanned threshold values. 
