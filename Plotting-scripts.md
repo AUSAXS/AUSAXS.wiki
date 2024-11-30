@@ -11,7 +11,12 @@ The script also takes an optional argument specifying the path. It will iterativ
 > [!NOTE]
 > The script only recurses 3 folders deep, and skips folders with more than 30 items for safety.
 
+When invoked on a directory containing an `ausaxs.fit` file, it will convert this to a semi-logarithmic and double-logarithmic plot of the fit. Note that the `ausaxs.fit` file is also compatible with the ATSAS plotting utility. 
+
 ## Customizing the plots
+> [!TIP]
+> (Experimental) To easily change most plot scalings, supply the optional `--medium` or `--big` parameters to the program invocation, such that the call becomes `./plot <directory> <size>`. Note that a dot `.` indicates the current directory.
+
 Minor modifications can easily be made on the plots. To understand how, we first have to understand the file format itself.  
 
 The file itself contains a number of curve data sections, each starting with an identifier. A typical curve is stored as:
