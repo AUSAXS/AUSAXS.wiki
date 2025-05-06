@@ -18,7 +18,9 @@ where X is the number of worker threads.
 
 5. (optional) For the GUI executables, you need a few additional dependencies.  
 `sudo apt-get install libcairo2-dev libgtk-3-dev libwebp-dev`  
-`pip3 install matplotlib numpy scipy`
+`pip3 install matplotlib numpy scipy`  
+Then you can compile the GUI executables as:  
+`cmake --build build --target saxs_fitter_gui em_fitter_gui -jX`
 
 The Python libraries are required to use the built-in plotting tool, which is automatically invoked by the graphical interface. After installing these, you will be able to compile and use the `_gui` targets. 
 
@@ -26,9 +28,11 @@ The Python libraries are required to use the built-in plotting tool, which is au
 1. Make sure both CMake and a recent compiler, e.g. Xcode, is available on your system  
 `brew install cmake`
 
-2. Follow step 2 through 5 from the Linux guide. 
+2. Follow step 2 through 4 from the Linux guide. 
 
-Note that, due to a lack of a machine to test it on, MacOS is note as well-tested as the other platforms. Please report any bugs or errors you may encounter. 
+3. (optional) For the GUI executables, you will additionally need the following dependencies:  
+`brew install cmake curl pkg-config cairo fontconfig bzip2 expat zlib libpng webp`  
+`pip3 install matplotlib numpy scipy`
 
 ### Windows
 1. Make sure CURL is available on your system, e.g. through vcpkg  
