@@ -101,5 +101,5 @@ For more information regarding how each method is fitted, see the main `AUSAXS` 
 ### `grid` group
 | Argument           | Name                       | Description |
 |--------------------|----------------------------|-------------|
-|`--rvol`            | Set min exv radius         | The volume occupied by each atom is calculated as `min(rvdw, rvol)`. This setting modifies the latter, allowing for generating either small and structured or large and homogeneous excluded volumes. |
+|`--rvol`            | Set min exv radius         | The volume occupied by each atom is calculated as `max(rvdw, rvol)`. This setting modifies the latter, allowing for generating either small and structured or large and homogeneous excluded volumes. |
 |`-w`, `--width`     | Set the grid width         | Set the grid cell width. This will have a major impact on everything relying on the grid, including the hydration model, the volume calculations, and the grid-based excluded volume. | 
