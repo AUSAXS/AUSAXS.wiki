@@ -30,10 +30,13 @@ We have developed a custom GUI using [elements](https://github.com/cycfi/element
 ## Arguments
 Arguments are handled by [CLI11](https://github.com/CLIUtils/CLI11). You can see a list of available arguments by providing the `--help` argument.  
 
-### Argument groups
-To avoid flooding the terminal with information on the many arguments the program supports, we have separated most of them into `argument groups` (`subcommands`), which are all listed at the bottom of the `help` output. To get more information on the arguments contained within each, simply invoke `--help` again along with the name of a group, e.g. `saxs_fitter --help <group>`. 
+> [!WARNING]
+> Arguments must be provided in a quite atypical fashion through argument _groups_! Make sure to carefully read the following section to understand how this works.
 
-To set an argument from one of these groups, simply write the group name followed by the argument. Note that consecutive arguments from a given group can be given without repeating the name. 
+### Argument groups
+To avoid flooding the terminal with information on the many arguments the program supports, we have separated most of them into argument _groups_ (subcommands), which are all listed at the bottom of the `help` output. To get more information on the arguments contained within each, simply invoke `--help` again along with the name of a group, e.g. `saxs_fitter --help <group>`. 
+
+To set an argument from one of these groups, simply write the group name followed by the argument. Note that consecutive arguments from a given group can be given without repeating the group name. 
 
 As an example, `saxs_fitter <data> <pdb> exv --model grid --fit solv --keep data --qmax 1` sets the `model` argument and `fit` flag from the `exv` group, the `keep` flag from the `solv` group, and sets the `qmax` argument from the `data` group. 
 
@@ -45,21 +48,22 @@ As an example, `saxs_fitter <data> <pdb> exv --model grid --fit solv --keep data
 |`-v`, `--version`   | See the program version    | See the program version. | 
 |`-o`, `--output`    | Set output directory       | Set the path to the output directory |
 |`-s`, `--settings`  | Set settings file          | Set a settings file. This file can be used to easily set new default values for most arguments. |
-|`--ignore-unknown-atom` | Do not exit when an unknown atom is encountered | Usually the program terminates if an unknown atom is found, since the charge cannot be correctly determined. If you would like to proceed anyway, supply this argument. |
-|`-t`, `--threads`   | Set the number of threads  | Use this to limit the number of threads. By default all but one thread available on the system will be used. |
+|`--ignore-unknown-atom` | Do not exit when an unknown atom is encountered | Usually the program terminates if an unknown atom is found since its charge cannot be correctly determined. If you would like to proceed anyway, supply this argument. |
+|`-t`, `--threads`   | Set the number of threads  | Use this to limit the number of processor threads. By default all but one thread available on the system will be used. |
 
 ### `data` group
 | Argument           | Name                       | Description |
 |--------------------|----------------------------|-------------|
 |`--qmin`           | Set minimum q              | q-points in scattering data less than this value will be ignored. |
 |`--qmax`           | Set maximum q              | q-points in scattering data larger than this value will be ignored. |
-|`-u`, `--unit`     | Set the data unit          | Set the unit of the scattering data. This is assumed to be inverse Angstroms by default. |
+|`-u`, `--unit`     | Set the data unit          | Set the unit of the scattering data. By default an educated guess will be made. |
 |`--skip`           | Skip `N` first data points | The first `N` points in the scattering data will be skipped. |
+|`--rebin`          | Rebin the data             | Rebin the data to improve the information content of each data point. |
 
 ### `molecule` group
 | Argument           | Name                       | Description |
 |--------------------|----------------------------|-------------|
-|`--no-center`       | Do not center the structure | Usually the atomic structure is centered on origo. Pass this argument if you do not want this to happen. Note that this can cause issues with the grid-based solvation and excluded volume models. |
+|`--no-center`       | Do not center the structure | Usually the atomic structure is centered on origo. Pass this argument if you do not want this to happen for whatever reason. Note that this may cause issues with the grid-based solvation and excluded volume models. |
 |`--use-occupancy`   | Use occupancy information  | The occupancy field in the `PDB` file will be used to scale the scattering contribution of each atom. |
 
 ### `exv` group
@@ -70,7 +74,7 @@ As an example, `saxs_fitter <data> <pdb> exv --model grid --fit solv --keep data
 |`--fit-density`     | Fit solvent density        | Enable excluded solvent density fitting. This will always add an additional fitting parameter. |
 |`--table`           | Set excluded volume table  | Change the excluded volume table backing the model. This will only affect the `fraser` model. |
 |`-w`, `--width`     | Set grid width             | Change the grid width for the `grid` model. Note that this can be set independently of the `grid --width` argument, though this must always be an integer multiple of that one. |
-|`--save`            | Save excluded volume       | Save the excluded volume as a `PDB` file. This will only work with the `grid` model. |
+|`--save`            | Save excluded volume       | Save the excluded volume as a `PDB` file. This will only happen when using the `grid` model. |
 
 The excluded volume model is responsible for both calculating and Fourier transforming the distance histograms. There are multiple options available for this setting.
 
@@ -87,7 +91,7 @@ For more information regarding how each method is fitted, see the main `AUSAXS` 
 |--------------------|----------------------------|-------------|
 |`-m`, `--model`     | Set hydration shell model  | Change the model used to generate the hydration shell. Currently this should not be changed |
 |`--keep`            | Keep hydration molecules   | Keep the hydration molecules present in the structure file. Note that this will cause no further hydration molecules to be generated. |
-|`--no-fit`          | Disable shell fitting      | Do not fit the scattering power of the hydration shell. Note that this should currently always be enabled, as the model cannot be coupled to any physical constants. |
+|`--no-fit`          | Disable shell fitting      | Do not fit the scattering power of the hydration shell. Note that this should currently always be enabled, as the default and currently only available hydration model requires it. |
 
 ### `hydrogens` group
 | Argument           | Name                       | Description |
@@ -97,4 +101,5 @@ For more information regarding how each method is fitted, see the main `AUSAXS` 
 ### `grid` group
 | Argument           | Name                       | Description |
 |--------------------|----------------------------|-------------|
+|`--rvol`            | Set min exv radius         | The volume occupied by each atom is calculated as `min(rvdw, rvol)`. This setting modifies the latter, allowing for generating either small and structured or large and homogeneous excluded volumes. |
 |`-w`, `--width`     | Set the grid width         | Set the grid cell width. This will have a major impact on everything relying on the grid, including the hydration model, the volume calculations, and the grid-based excluded volume. | 
