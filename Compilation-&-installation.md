@@ -17,7 +17,7 @@ If you prefer compiling the library yourself, this is also fairly straightforwar
 where X is the number of worker threads.
 
 5. (optional) For the GUI executables, you need a few additional dependencies.  
-`sudo apt-get install libcairo2-dev libgtk-3-dev libwebp-dev`  
+`sudo apt-get install pkg-config libcairo2-dev libgtk-3-dev libwebp-dev`  
 `pip3 install matplotlib numpy scipy`  
 Then you can compile the GUI executables as:  
 `cmake --build build --target saxs_fitter_gui em_fitter_gui -jX`
