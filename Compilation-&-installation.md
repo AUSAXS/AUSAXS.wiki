@@ -19,6 +19,8 @@ where X is the number of worker threads.
 5. (optional) For the GUI executables, you need a few additional dependencies.  
 `sudo apt-get install pkg-config libcairo2-dev libgtk-3-dev libwebp-dev`  
 `pip3 install matplotlib numpy scipy`  
+Reinitialize `cmake` with GUI support:  
+`cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DGUI=on`  
 Then you can compile the GUI executables as:  
 `cmake --build build --target saxs_fitter_gui em_fitter_gui -jX`
 
