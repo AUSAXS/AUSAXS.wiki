@@ -82,9 +82,23 @@ The excluded volume model is responsible for both calculating and Fourier transf
 
 * `fraser`: The Gaussian sphere-based model, as proposed by [Fraser _et al._](https://doi.org/10.1107/S0021889878014296) and first implemented in `CRYSOL`. This model uses both explicit atomic and excluded volume form factors, with the latter occupying the same positions as the real atoms. Note that this approach is equivalent to that of `CRYSOL`, `Pepsi-SAXS`, and `FoXS`. 
 
-* `grid`: The grid-based model, where the excluded volume is modeled as a continuous grid. This also uses explicit atomic form factors, though the grid cells share a single excluded volume form factor. 
+* `grid`: The grid-based model, where the excluded volume is modeled as a continuous grid. This also uses explicit atomic form factors, though the grid cells share a single excluded volume form factor.  
 
 For more information regarding how each method is fitted, see the main `AUSAXS` article. 
+
+<details>
+<summary>Additional models</summary>
+
+Note that these models are not as well-tested as those listed above, and are only listed for completeness. 
+
+* `grid-base`: An alternative grid-based model, where the excluded volume fitting simply rescales the base excluded volume curve.  
+
+* `grid-scalable`: Another grid-based model, where the excluded volume fitting is done by "stretching" the grid. A scaling factor is therefore multiplied onto all distances between dummy exv atoms. Note that this is very slow compared to the other grid methods.  
+
+* `average`: This is an extension of the `simple` model, which uses individual form factors for the atomic species.  
+
+* `crysol`, `foxs`, `pepsi`: These excluded volume models implements the excluded volume as defined in their respective papers. Note that none of them exactly reproduces the output from their respective programs.  
+</details>
 
 ### `solv` group
 | Argument           | Name                       | Description |
