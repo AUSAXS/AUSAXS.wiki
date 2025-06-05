@@ -15,4 +15,4 @@ Should you encounter any issues with the architecture-specific programs, we reco
 Usually there are no issues on this platform. Perhaps you simply lack the permissions to execute the program? Try marking them as executable: 
 `chmod +x <program>`
 
-Still experiencing problems? Contact us at kristian.lytje@uni-saarland.de
+Still experiencing problems? Please create a [discussion thread](https://github.com/AUSAXS/AUSAXS/discussions) with more information. 
