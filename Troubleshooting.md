@@ -23,7 +23,8 @@ If you have experience coding for Windows, please consider contributing a better
 
 <details>
 <summary>Why does it immediately crash upon opening the program?</summary>
-The GUI binaries are compiled against specific MacOS versions, which are usually not backwards compatible. We strive to compile against the [oldest MacOS versions](https://github.com/actions/runner-images?tab=readme-ov-file#available-images) available for both CPU architectures on GitHub. <br><br>
+
+The GUI binaries are compiled against specific MacOS versions, which are usually not backwards compatible. We strive to compile against the [oldest MacOS versions available](https://github.com/actions/runner-images?tab=readme-ov-file#available-images) for both CPU architectures on GitHub. <br><br>
 
 Should you encounter any issues with the architecture-specific programs, we recommend using the universal binaries, which are compiled without GUI support and should therefore be compatible with significantly older versions of MacOS. In case these also do not work, you can try to compile the software yourself as described [here](https://github.com/AUSAXS/AUSAXS/wiki/Compilation-&-installation#macos).
 </details>
