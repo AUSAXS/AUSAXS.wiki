@@ -183,7 +183,9 @@ _`symmetry <point group>`_
 > [!WARNING]
 > This is a highly experimental feature. Use at your own risk. 
 
-Declare a point group symmetry for single-body structures. The symmetry parameters `location` and `orientation` are defined and may be optimized using the `symmetry_only` parameter strategy. 
+Declare a point group symmetry for single-body structures. The symmetry parameters `location` and `orientation` are defined and may be optimized using the `symmetry_only` parameter strategy.  
+
+Currently, the following groups have been implemented: `p2`, `p3`, `p4`. 
 
 _Why should I declare symmetries instead of simply optimizing two copies of the same domain?_  
 By declaring a symmetry with this element, you switch to a more efficient symmetry-aware distance calculator.  
@@ -206,7 +208,7 @@ A sample configuration file can be seen below.
 ```
 load {
 	pdb data/your_structure.pdb
-        saxs data/your_measurement.dat
+	saxs data/your_measurement.dat
 	split 5 10 15 20
 }
 autoconstrain linear
