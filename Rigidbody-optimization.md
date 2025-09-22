@@ -28,6 +28,7 @@ The rest of this section covers all options for this feature.
 | [`every`](#every) | `N` | Perform the following elements for every `N` iterations. Terminate the section using an `end` element. 
 | [`save`](#save) | `path` | Save the current conformation at the specified location. If the extension is `.pdb`, a pdb file will be generated. If the extension is `.xyz`, the current conformation will be appended to the animation file. |
 | [`on_improvement`](#on_improvement) | | Perform the following elements when a better conformation is found. Terminate the section using an `end` element. |
+| [`symmetry`](#symmetry) | `point group` | Declare a structural symmetry. |
 
 ---
 
@@ -175,6 +176,18 @@ Save the current conformation.
 
 > [!NOTE]
 > To avoid continually overwriting the same file, an automatic counter is appended to the filename for `pdb` files. 
+
+### symmetry
+_`symmetry <point group>`_
+
+> [!WARNING]
+> This is a highly experimental feature. Use at your own risk. 
+
+Declare a point group symmetry for single-body structures. The symmetry parameters `location` and `orientation` are defined and may be optimized using the `symmetry_only` parameter strategy. 
+
+_Why should I declare symmetries instead of simply optimizing two copies of the same domain?_  
+By declaring a symmetry with this element, you switch to a more efficient symmetry-aware distance calculator.  
+You also restrain the system to have fewer optimizable parameters over the two-copy approach, further increasing efficiency. 
 
 ---
 
