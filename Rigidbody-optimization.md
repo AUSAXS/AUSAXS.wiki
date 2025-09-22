@@ -27,7 +27,7 @@ The rest of this section covers all options for this feature.
 | [`optimize`](#optimize) | | Optimize the structure once using the currently active strategies. |
 | [`every`](#every) | `N` | Perform the following elements for every `N` iterations. Terminate the section using an `end` element. 
 | [`save`](#save) | `path` | Save the current conformation at the specified location. If the extension is `.pdb`, a pdb file will be generated. If the extension is `.xyz`, the current conformation will be appended to the animation file. |
-| [`save_on_improve`](#save_on_improve) | `path` | See the `save` element for details. The save is triggered when the `optimize` element discovers a better conformation. |
+| [`on_improvement`](#on_improvement) | | Perform the following elements when a better conformation is found. Terminate the section using an `end` element. |
 
 ---
 
@@ -149,12 +149,22 @@ Perform a single optimization using the currently specified strategies.
 ### every
 _`every <N>`_  
 
-Start a new section which will be run once for every `N` iterations. 
+Start a new section which will be run once for every `N` iterations.  
+Remember to terminate the section with an `end` statement. 
 
 > [!NOTE]
 > This is useful for keeping track of the optimization progress without being overwhelmed. You can combine this with e.g. the `save` element to regularly see the optimization progress. 
 
 ---
+
+### on_improvement
+_`on_improvement`_
+
+Start a new section which will run once every time a better conformation (lower chi2) is found.  
+Remember to terminate the section with an `end` statement. 
+
+> [!NOTE]
+> This is primarily useful for saving a history of the optimization using `save` statements. 
 
 ### save
 _`save <path>`_  
@@ -165,13 +175,6 @@ Save the current conformation.
 
 > [!NOTE]
 > To avoid continually overwriting the same file, an automatic counter is appended to the filename for `pdb` files. 
-
----
-
-### save_on_improve
-_`save_on_improve <path>`_  
-
-This element is functionally identical to the `save` element, except the save will only be triggered when a `optimize` element finds a better conformation. 
 
 ---
 
@@ -223,7 +226,9 @@ parameter_strategy {
 }
 loop 1000
 	optimize_once
-		save_on_improvement trajectory.xyz
+	on_improvement
+		save trajectory.xyz
+	end
 end
 save final_state.pdb
 ```
