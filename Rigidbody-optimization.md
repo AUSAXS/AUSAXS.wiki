@@ -229,7 +229,9 @@ parameter_strategy {
 selection_strategy sequential
 loop 100
 	optimize_once
-		save_on_improvement trajectory.xyz
+	on_improvement 
+		save trajectory.xyz
+	end
 end
 
 parameter_strategy {
