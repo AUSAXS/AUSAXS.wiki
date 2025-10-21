@@ -4,7 +4,7 @@ The most basic invocation of the program requires just two mandatory arguments: 
 `saxs_fitter <model file> <saxs file>`
 
 ## Output
-By default all output will be saved in a new `output/saxs_fitter/<model-name>/` folder, although this location can be changed by specifying the `--output` argument (note that the subfolder `<model-name>` will always be created). 
+By default all output will be saved in a new `output/saxs_fitter/<model-name>/` folder, although this location can be changed by specifying the `--output` argument (the subfolder `<model-name>` will always be created). 
 In this folder you will find three files: 
 - **ausaxs.fit**: A data file containing both the data and the fitted curve evaluated at the same `q`-values as the input SAXS data file. Note that the data may be truncated and scaled to inverse Angstroms, depending on your settings.  
 - **report.txt**: A short report containing the most important information from the fit. Here you will find: 
@@ -36,7 +36,7 @@ Arguments are handled by [CLI11](https://github.com/CLIUtils/CLI11). You can see
 ### Argument groups
 To avoid flooding the terminal with information on the many arguments the program supports, we have separated most of them into argument _groups_ (subcommands), which are all listed at the bottom of the `help` output. To get more information on the arguments contained within each, simply invoke `--help` again along with the name of a group, e.g. `saxs_fitter --help <group>`. 
 
-To set an argument from one of these groups, simply write the group name followed by the argument. Note that consecutive arguments from a given group can be given without repeating the group name. 
+To set an argument from one of these groups, simply write the group name followed by the argument. Consecutive arguments from the same group can be given without repeating the group name. 
 
 As an example, `saxs_fitter <data> <pdb> exv --model grid --fit solv --keep data --qmax 1` sets the `model` argument and `fit` flag from the `exv` group, the `keep` flag from the `solv` group, and sets the `qmax` argument from the `data` group. 
 
@@ -63,7 +63,7 @@ As an example, `saxs_fitter <data> <pdb> exv --model grid --fit solv --keep data
 ### `molecule` group
 | Argument           | Name                       | Description |
 |--------------------|----------------------------|-------------|
-|`--no-center`       | Do not center the structure | Usually the atomic structure is centered on origo. Pass this argument if you do not want this to happen for whatever reason. Note that this may cause issues with the grid-based solvation and excluded volume models. |
+|`--no-center`       | Do not center the structure | Usually the atomic structure is centered on origo. Pass this argument if you do not want this to happen for whatever reason, though beware that this may cause issues with the grid-based solvation and excluded volume models. |
 |`--use-occupancy`   | Use occupancy information  | The occupancy field in the `PDB` file will be used to scale the scattering contribution of each atom. |
 
 ### `exv` group
@@ -73,14 +73,14 @@ As an example, `saxs_fitter <data> <pdb> exv --model grid --fit solv --keep data
 |`--fit`             | Fit excluded volume        | Enable excluded volume fitting. This will add an additional fitting parameter for most excluded volume models. |
 |`--fit-density`     | Fit solvent density        | Enable excluded solvent density fitting. This will always add an additional fitting parameter. |
 |`--table`           | Set excluded volume table  | Change the excluded volume table backing the model. This will only affect the `fraser` model. |
-|`-w`, `--width`     | Set grid width             | Change the grid width for the `grid` model. Note that this can be set independently of the `grid --width` argument, though this must always be an integer multiple of that one. |
+|`-w`, `--width`     | Set grid width             | Change the grid width for the `grid` model. This can be set independently from the `grid --width` argument, though it must always be an integer multiple of the underlying grid width. |
 |`--save`            | Save excluded volume       | Save the excluded volume as a `PDB` file. This will only happen when using the `grid` model. |
 
 The excluded volume model is responsible for both calculating and Fourier transforming the distance histograms. There are multiple options available for this setting.
 
 * `simple`: The default 'simple' model, which treats all atoms as being completely equivalent. This is usually a good approximation for performing quick fits. 
 
-* `fraser`: The Gaussian sphere-based model, as proposed by [Fraser _et al._](https://doi.org/10.1107/S0021889878014296) and first implemented in `CRYSOL`. This model uses both explicit atomic and excluded volume form factors, with the latter occupying the same positions as the real atoms. Note that this approach is equivalent to that of `CRYSOL`, `Pepsi-SAXS`, and `FoXS`. 
+* `fraser`: The Gaussian sphere-based model, as proposed by [Fraser _et al._](https://doi.org/10.1107/S0021889878014296) and first implemented in `CRYSOL`. This model uses both explicit atomic and excluded volume form factors, with the latter occupying the same positions as the real atoms. This approach is equivalent to that of `CRYSOL`, `Pepsi-SAXS`, and `FoXS`. 
 
 * `grid`: The grid-based model, where the excluded volume is modeled as a continuous grid. This also uses explicit atomic form factors, though the grid cells share a single excluded volume form factor.  
 
@@ -89,23 +89,23 @@ For more information regarding how each method is fitted, see the main `AUSAXS` 
 <details>
 <summary>Additional models</summary>
 
-Note that these models are not as well-tested as those listed above, and are only listed for completeness. 
+These models are not as well-tested as those listed above, and are only listed for completeness. 
 
 * `grid-base`: An alternative grid-based model, where the excluded volume fitting simply rescales the base excluded volume curve.  
 
-* `grid-scalable`: Another grid-based model, where the excluded volume fitting is done by "stretching" the grid. A scaling factor is therefore multiplied onto all distances between dummy exv atoms. Note that this is very slow compared to the other grid methods.  
+* `grid-scalable`: Another grid-based model, where the excluded volume fitting is done by "stretching" the grid. A scaling factor is therefore multiplied onto all distances between dummy exv atoms. This is very slow compared to the other grid methods.  
 
 * `average`: This is an extension of the `simple` model, which uses individual form factors for the atomic species.  
 
-* `crysol`, `foxs`, `pepsi`: These excluded volume models implements the excluded volume as defined in their respective papers. Note that none of them exactly reproduces the output from their respective programs.  
+* `crysol`, `foxs`, `pepsi`: These excluded volume models implements the excluded volume as defined in their respective papers. None of them exactly reproduces the output from their respective programs.  
 </details>
 
 ### `solv` group
 | Argument           | Name                       | Description |
 |--------------------|----------------------------|-------------|
 |`-m`, `--model`     | Set hydration shell model  | Change the model used to generate the hydration shell. Currently this should not be changed |
-|`--keep`            | Keep hydration molecules   | Keep the hydration molecules present in the structure file. Note that this will cause no further hydration molecules to be generated. |
-|`--no-fit`          | Disable shell fitting      | Do not fit the scattering power of the hydration shell. Note that this should currently always be enabled, as the default and currently only available hydration model requires it. |
+|`--keep`            | Keep hydration molecules   | Keep the hydration molecules present in the structure file. This will cause no further hydration molecules to be generated. |
+|`--no-fit`          | Disable shell fitting      | Do not fit the scattering power of the hydration shell. This should currently always be enabled, as the default and currently only available hydration model requires it. |
 
 ### `hydrogens` group
 | Argument           | Name                       | Description |
