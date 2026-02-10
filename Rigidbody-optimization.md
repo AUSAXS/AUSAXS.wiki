@@ -184,7 +184,7 @@ The following options are available for the`type`:
 _`autoconstrain <strategy>`_  
 
 Automatically create constraints between all bodies.  
-* **`strategy`** [`string`] sets the generation strategy. 
+* **`strategy`** [`string`] sets the generation strategy.  
   i. `linear`: Linearly connect all bodies with `bond` constraints. 
   ii. `volumetric`: Create constraints between all bodies which are in close proximity to each other. 
 
@@ -214,7 +214,7 @@ Specify a parameter generator for the transformations.
 _`select <strategy>`_  
 
 Specify how to select the bodies to transform.  
-* **`strategy`** [`string`]: The chosen strategy. 
+* **`strategy`** [`string`]: The chosen strategy.  
   i. `random_body`: Select a random body to transform. 
   ii. `random_constraint`: Select a random constraint to transform from. 
   iii. `sequential`: Select each body in sequential order. 
@@ -225,7 +225,7 @@ Specify how to select the bodies to transform.
 _`transform <strategy>`_  
 
 Specify how to apply the transformation to the bodies.  
-* **`strategy`** [`string`]: The chosen strategy. 
+* **`strategy`** [`string`]: The chosen strategy.  
   i. `rigid_transform`: All bodies connected to the chosen body will be transformed as well.  
   ii.`single_transform`: Only the chosen body will be transformed. This is likely to violate constraints on the transformed body with larger transformation amplitudes. 
 
@@ -238,7 +238,7 @@ Specify how to apply the transformation to the bodies.
 _`save <path>`_  
 
 Save the current conformation.  
-* **`path`** [`string`]: The path to write to. The extension defines the saved data: 
+* **`path`** [`string`]: The path to write to. The extension defines the saved data:  
   i. `*.pdb`: Save the current structure in the `pdb` format.  
   ii. `*.xyz`: Append the current structure to the specified file. This is an animation format which can be played in PyMOL.  
   iii. `*.fit`: Save the current scattering curve. 
@@ -279,6 +279,7 @@ Finally you need a `loop` element with an enclosed `optimize_once` element to ac
 Some examples are given below. 
 <details>
 <summary>Single-chain structure optimization</summary>
+
 ```
 output output/single_chain
 load {
@@ -313,8 +314,10 @@ save final_state.pdb
 ```
 </details>
 
+
 <details>
 <summary>p2 symmetry</summary>
+
 ```
 load {
 	pdb data/monomer.pdb
