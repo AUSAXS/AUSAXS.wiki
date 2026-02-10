@@ -1,3 +1,4 @@
+
 _**Notice**: This tool is still in active development._
 
 This tool allows you to perform custom rigidbody optimizations on your structures. Here we cover all of the arguments and settings available for the procedure, and also how to create your custom configuration files. 
@@ -14,43 +15,125 @@ Due to the modular nature of our optimization algorithm, you can specify your ve
 
 The rest of this section covers all options for this feature. 
 
+### Scope elements
+All elements in the following table opens a new scope (code block), and must be terminated by an explicit `end` statement. 
 | Element            | Arguments                       | Description |
 |--------------------|----------------------------|-------------|
-|[`loop`](#loop) | `N` | The most basic element, the loop, loops over all following elements `N` times. Terminate the section using an `end` element. |
-| [`end`](#end) | | This element marks the end of a previously declared loop. 
+|[`loop`](#loop) | `N` | Loops over elements in its scope `N` times. 
+| [`every`](#every) | `N` | Run elements in its scope once for every `N` iterations. 
+| [`on_improvement`](#on_improvement) | | Run elements in its scope if a better conformation was found. |
+| [`optimize_once`](#optimize) | | Optimize the structure once using the currently specified options. Its scope contains the transformed structure. |
+| [`end`](#end) | | This element marks the end of a scope. |
+
+These are the basic building blocks of your script, and can be combined in any way you like. 
+<details>
+<summary>Example of scopes</summary>
+
+```
+loop 100
+  optimize_once
+    on_improvement
+      # this will be printed on every improvement
+      print "Iteration {iteration} accepted. New best chi2: {chi2_best}"
+    end
+  end
+  every 5
+    # save the current state every 5 iterations
+    save trajectory.xyz
+  end
+  loop 10
+    # this will run a total of 1000 times
+  end
+end
+```
+</details>
+
+### Unscoped elements
+The remaining elements do not open their own scope. 
+| Element            | Arguments                       | Description |
+|--------------------|----------------------------|-------------|
 | [`load`](#load) | `pdb`, `saxs`, `splits`, `names` | Load a `.pdb` and a `.dat` file into memory. |
 | [`constrain`](#constrain) | `first`, `second`, `iatom1`, `iatom2`, `type` | Impose a new restraint on the structure. |
 | [`autoconstrain`](autoconstrain) | `strategy` | Generate automatic constraints on the structure. |
 | [`parameter`](#parameter) | `iterations`, `translate`, `rotate`, `strategy`, `decay_strategy` | Specify how the transformation parameters should be generated. |
 | [`select`](#select) | `strategy` | Specify how to select the bodies to transform. | 
 | [`transform`](#transform) | `strategy` | Specify how to perform the transform. | 
-| [`optimize`](#optimize) | | Optimize the structure once using the currently active strategies. |
-| [`every`](#every) | `N` | Perform the following elements for every `N` iterations. Terminate the section using an `end` element. 
-| [`save`](#save) | `path` | Save the current conformation at the specified location. If the extension is `.pdb`, a pdb file will be generated. If the extension is `.xyz`, the current conformation will be appended to the animation file. |
-| [`on_improvement`](#on_improvement) | | Perform the following elements when a better conformation is found. Terminate the section using an `end` element. |
+| [`save`](#save) | `path` | Save various data from the current conformation.|
 | [`symmetry`](#symmetry) | `point group` | Declare a structural symmetry. |
+| [`print`](#print) | `msg` | Print a message to the terminal. |
+| [`log`](#log) | `msg` | Log a message to the log file. |
+| [`seed`](#seed) | `seed` | Set the seed for the random number generator. |
+
+Single-argument elements can be written as `<element> <argument>`, while multi-argument elements must be split over multiple lines; see the example at the end. 
 
 ---
 
 ### loop 
 _`loop <N>`_  
 
-Start a new section which will be run `N` times. Terminate the section using the `end` element. 
+Open and loop over a new scope `N` times.
+
+* `N` [`int`]: The number of times the scope will be run. 
+
+If `N` is not provided, the `iteration` number from the last `parameter` element will be used instead. 
+Remember to terminate the scope with an `end` statement. 
 
 ---
+
+### optimize_once
+_`optimize_once`_  
+
+Generate and apply a single transform using the current set of parameters. 
+This will open a new scope containing the transformed structure. When the scope ends, the structure fitness is evaluated:
+* $\chi^2$ is better than the current best: The transformed structure is kept, and will persist after the scope ends. 
+* $\chi^2$ is worse: The transformed structure will be discarded when the scope ends. 
+
+Remember to terminate the scope with an `end` statement. 
+> [!NOTE]
+> This is the main element of your script. Every time this element is activated, one optimization step is run. You essentially always want this inside a `loop` element. 
+
+---
+
+### every
+_`every <N>`_  
+
+Open a new scope which will run once every `N` iterations.  
+
+* **`N`** [`int`]: The number of activations required before the contained scope is run. 
+
+Remember to terminate the scope with an `end` statement. 
+
+> [!NOTE]
+> This is useful for keeping track of the optimization progress without being overwhelmed. You can combine this with e.g. the `save` element to regularly see the optimization progress. 
+
+---
+
+### on_improvement
+_`on_improvement`_
+
+Open a new scope which will only be run if a better conformation (lower chi2) was found this iteration. 
+Remember to terminate the scope with an `end` statement. 
+
+> [!NOTE]
+> This is primarily useful for saving a history of the optimization using `save` statements. 
 
 ### end
 _`end`_  
 
-Mark the end of either a `loop` or `every` element.
+Mark the end of a scope. 
 
 ---
 
 ### load
 _`load <pdb> <saxs> <splits> <names>`_  
 
+* **`pdb`** [`string`]: Path to the structure file. 
+* **`saxs`** [`string`]: Path to the SAXS data file. 
+* `splits` [`string`, `vector<int>`]: Declare how to split the structure file into bodies. 
+* `names` [`string`, `vector<string>`]: Custom names for the loaded bodies. 
+
 This element handles all external file imports and thus supports a few different modes.  
-At least one `load` element must contain the `saxs` argument with the path to the SAXS measurement.
+At least one `load` element must contain the `saxs` argument.
 
 _Single file_: 
 - If `pdb` is a single path and no `split` is given, the entire structure is loaded as a single body. 
@@ -64,52 +147,66 @@ _Wildcards_:
 _Multiple files_: 
 - If `pdb` is a list of paths, the `split` argument is ignored and each structure is loaded as a separate body. 
 
-Bodies constructed using this element can be referred to using the default names `bx`, where `x` is a simple counter starting at `1`. Alternatively if the `names` argument is supplied, they can be referred to using those.  
+Bodies are initialized with the default names `bx`, where `x` is a simple counter starting at `1`. Alternatively, if the `names` argument is supplied, they can be referred to using those.  
 
 > [!TIP]
-> You can use relative paths starting from both the configuration file itself and from where the program is running. 
+> You can use relative paths starting from both the configuration file and from where the program is running. 
 
 ---
 
 ### constrain
-_`constrain <first>, <second>, <iatom1>, <iatom2>, <type>`_  
+_`constrain <first>, <second>, <iatom1>, <iatom2>, <type>, <distance>`_  
 
-Create a new constraint from body `first` to body `second`.  
-- _If `iatom1` and `iatom2` are supplied:_ Create a constraint between the given carbon atoms.  
-- _If `type = center_mass`:_ Create a constraint between the center-mass atoms of the two bodies.  
-- _If `type = closest`:_ Create a constraint between the two closest atoms of the two bodies.  
+Create constraints between bodies. 
+* **`first`** [`string`, `int`]: The index or name of the first body.
+* **`second`** [`string`, `int`]: The index or name of the second body.
+* **`type`** [`string`]: Declare the type of constraint. 
+* `iatom1` [`int`]: The index of the first atom. 
+* `iatom2` [`int`]: The index of the second atom. 
+* `distance` [`float`]: The target distance. 
 
-Note that you can use the body names for the two arguments `first` and `second`. `iatom1` and `iatom2` must be integer numbers, which you can get from e.g. PyMOL. 
+The following options are available for the`type`:
+ 1. `center_mass`: Constrain the center-of-mass distance of the two bodies.  
+ 2. `bond`: Constrain a carbon-carbon bond
+     i. If `iatom1` and `iatom2` are given: Constrain the given carbon atoms. 
+     ii. If not: Constrain the two closest carbon atoms in the two bodies. 
+ 3. `distance`: Constrain atom `iatom1` and `iatom2` with length `distance`. 
+ 4. `attract`: Create a maximum `distance` constraint between the two bodies.
+ 5. `repel`: Create a minimum `distance` constraint between the two bodies.
+
+`first` and `second`accept both body names and indices. `iatom1` and `iatom2` must be integer numbers, obtained from e.g. PyMOL or by inspecting the structure file.  
 
 > [!NOTE]
-> Remember you can always chain any number of elements to constrain your system just the way you want!
-
+> You can chain any number of constraint elements to constrain your system just the way you want!
 ---
 
 ### autoconstrain
 _`autoconstrain <strategy>`_  
 
 Automatically create constraints between all bodies.  
-_If `strategy = linear`:_ Create a constraint between each sequential body at their closest point.  
-_If `strategy = volumetric`:_ Create a constraint between each pair of bodies which are in close proximity to each other.  
+* **`strategy`** [`string`] sets the generation strategy. 
+  i. `linear`: Linearly connect all bodies with `bond` constraints. 
+  ii. `volumetric`: Create constraints between all bodies which are in close proximity to each other. 
 
 > [!TIP]
-> This element is extremely useful for quickly generating constraints for simple systems. 
+> This element is useful for quickly generating constraints in simple systems. 
 
 ---
 
 ### parameter
-_`parameter <iterations> <translate> <rotate> <strategy> <decay_strategy>`_  
+_`parameter <iterations> <translate> <rotate> <symmetry> <decay_strategy>`_  
 
-Specify a new generator for the transformation parameters.  
-* `iterations` argument determines the decay rate of the generator. The amplitudes of both the translatorial and rotational components will go to zero after this number of iterations.  
-* `translate` argument determines the starting amplitude of the translatorial component in angstroms.  
-* `rotate` argument determines the starting amplitude of the rotational component in radians.  
-* `strategy` options: `rotate_only`, `translate_only`, `both`.  
-* `decay_strategy` options: `linear`, `exponential`
+Specify a parameter generator for the transformations.  
+* **`iterations`** [`int`]: set the decay rate of the generator.  
+* **`translate`** [`float`]: set the initial amplitude of translational transforms. 
+* **`rotate`** [`float`]: set the initial amplitude of rotational transforms.   
+* `symmetry` [`float`]: enable symmetry optimization. 
+* `decay_strategy` [`string`]: `linear`, `exponential`.
+
+`translate` and `rotate` can be set to `0` to disable that component. 
 
 > [!TIP]
-> A good strategy is to start with big movements and then gradually decrease their amplitude. 
+> A good strategy is to start with big transforms and perfect the structure at the end.  
 
 ---
 
@@ -117,10 +214,10 @@ Specify a new generator for the transformation parameters.
 _`select <strategy>`_  
 
 Specify how to select the bodies to transform.  
-Options for `strategy`:  
-&emsp;`random_body`: Select a random body to transform.  
-&emsp;`random_constraint`: Select a random constraint to transform from.  
-&emsp;`sequential`: Select each body in sequential order.  
+* **`strategy`** [`string`]: The chosen strategy. 
+  i. `random_body`: Select a random body to transform. 
+  ii. `random_constraint`: Select a random constraint to transform from. 
+  iii. `sequential`: Select each body in sequential order. 
 
 ---
 
@@ -128,68 +225,43 @@ Options for `strategy`:
 _`transform <strategy>`_  
 
 Specify how to apply the transformation to the bodies.  
-Options for `strategy`:  
-&emsp;`rigid_transform`: All bodies connected to the chosen body will be transformed as well.  
-&emsp;`single_transform`: Only the chosen body will be transformed. This is likely to violate other constraints on the chosen body with larger transformation paramters. 
+* **`strategy`** [`string`]: The chosen strategy. 
+  i. `rigid_transform`: All bodies connected to the chosen body will be transformed as well.  
+  ii.`single_transform`: Only the chosen body will be transformed. This is likely to violate constraints on the transformed body with larger transformation amplitudes. 
 
 > [!NOTE]
 > Typically you want to combine the `single_transform` with smaller transformations, or limit it to only rotations. 
 
 ---
 
-### optimize
-_`optimize`_  
-
-Perform a single optimization using the currently specified strategies. 
-
-> [!NOTE]
-> This is the main element of the entire script. Every time this element is activated, one optimization step is run. You essentially always want this inside a `loop` element. 
-
----
-
-### every
-_`every <N>`_  
-
-Start a new section which will be run once for every `N` iterations.  
-Remember to terminate the section with an `end` statement. 
-
-> [!NOTE]
-> This is useful for keeping track of the optimization progress without being overwhelmed. You can combine this with e.g. the `save` element to regularly see the optimization progress. 
-
----
-
-### on_improvement
-_`on_improvement`_
-
-Start a new section which will run once every time a better conformation (lower chi2) is found.  
-Remember to terminate the section with an `end` statement. 
-
-> [!NOTE]
-> This is primarily useful for saving a history of the optimization using `save` statements. 
-
 ### save
 _`save <path>`_  
 
 Save the current conformation.  
-- _If the extension is `pdb`:_ Save the current structure in the `pdb` format.  
-- _If the extension is `xyz`:_ Append the current structure to the specified file. This is an animation format which can be played in PyMOL.  
+* **`path`** [`string`]: The path to write to. The extension defines the saved data: 
+  i. `*.pdb`: Save the current structure in the `pdb` format.  
+  ii. `*.xyz`: Append the current structure to the specified file. This is an animation format which can be played in PyMOL.  
+  iii. `*.fit`: Save the current scattering curve. 
 
-> [!NOTE]
-> To avoid continually overwriting the same file, an automatic counter is appended to the filename for `pdb` files. 
+You can use a wildcard `%` in the path name to avoid overwriting the same data file: `out_%.pdb` creates the file `out_1.pdb` on first activation, `out_2.pdb` on second activation, and so on.
 
 ### symmetry
 _`symmetry <point group>`_
 
-> [!WARNING]
-> This is a highly experimental feature. Use at your own risk. 
+* **`point group`** [`string`]: The point group symmetry to initialize. 
 
-Declare a point group symmetry for single-body structures. The symmetry parameters `location` and `orientation` are defined and may be optimized using the `symmetry_only` parameter strategy.  
+Declare a point group symmetry for single-body structures. The relative location and orientation of the replicas are optimized when the`parameter` `symmetry` argument is non-zero. 
 
 Currently, the following groups have been implemented: `p2`, `p3`, `p4`. 
 
-_Why should I declare symmetries instead of simply optimizing two copies of the same domain?_  
+<details>
+<summary>Why should I declare symmetries instead of simply optimizing two copies of the same domain?</summary>  
 By declaring a symmetry with this element, you switch to a more efficient symmetry-aware distance calculator.  
 You also restrain the system to have fewer optimizable parameters over the two-copy approach, further increasing efficiency. 
+</details>
+
+> [!WARNING]
+> This is an experimental feature. Use at your own risk. 
 
 ---
 
@@ -202,50 +274,81 @@ Next you can specify how your structure should be transformed. There are three p
 &emsp; 3. Specifying _how_ the selected body should be transformed.  
 These three parts are made available as the `transform`, `select`, and `transform` elements. 
 
-Finally you should specify how many iterations you want through the `loop` element, with an enclosed `optimize_once` element. This will run the actual optimization. Optionally you can add some `save_on_improvement` and `save` elements to get an insight into the actual optimization process. 
+Finally you need a `loop` element with an enclosed `optimize_once` element to actually run the optimization. Optionally, you can add some `on_improvement` and`print` elements to get an insight into the optimization process. 
 
-A sample configuration file can be seen below. 
+Some examples are given below. 
+<details>
+<summary>Single-chain structure optimization</summary>
 ```
+output output/single_chain
 load {
-	pdb data/your_structure.pdb
-	saxs data/your_measurement.dat
-	split 5 10 15 20
+	pdb data/structure.pdb
+	saxs data/measurement.dat
+	split 7 99 199 292
 }
 autoconstrain linear
-constrain {
-	first b1
-	second b2
-	type closest
-}
+
 save initial_state.pdb
 save trajectory.xyz
 parameter_strategy {
-	iterations 100
-	translate 5
-	rotate 1
-	strategy rotate_only
-	decay_strategy linear
-}
-selection_strategy sequential
-loop 100
-	optimize_once
-	on_improvement 
-		save trajectory.xyz
-	end
-end
-
-parameter_strategy {
 	iterations 1000
-	translate 5
-	rotate 1
-	strategy rotate_and_translate
-	decay_strategy linear
+	translate 10
+	rotate 3
 }
-loop 1000
+
+print "Initial chi2: {chi2}"
+loop
 	optimize_once
-	on_improvement
-		save trajectory.xyz
+		on_improvement 
+			print {
+				msg "{iteration}/{iterations_total}: Accepted with new chi2 {chi2}"
+				colour green
+			}
+			save curve_%.fit
+			save trajectory.xyz
+		end
 	end
 end
 save final_state.pdb
 ```
+</details>
+
+<details>
+<summary>p2 symmetry</summary>
+```
+load {
+	pdb data/monomer.pdb
+	saxs data/dimer.dat
+}
+symmetry p2
+constrain {
+	body1 b1s1
+	body2 b1
+	type attract
+	distance 30
+}
+output output/symmetry
+
+save initial_state.pdb
+save trajectory.xyz
+parameter_strategy {
+	iterations 1000
+	translate 0
+	rotate 0
+}
+
+loop
+	optimize_once
+		save full.xyz
+		on_improvement 
+			print {
+				msg "{iteration}/{iterations_total}: Accepted with new chi2 {chi2_no_penalty}"
+				colour green
+			}
+			save trajectory.xyz
+		end
+	end
+end
+save final_state.pdb
+```
+</details>
