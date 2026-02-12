@@ -245,6 +245,8 @@ Save the current conformation.
 
 You can use a wildcard `%` in the path name to avoid overwriting the same data file: `out_%.pdb` creates the file `out_1.pdb` on first activation, `out_2.pdb` on second activation, and so on.
 
+---
+
 ### symmetry
 _`symmetry <point group>`_
 
@@ -252,7 +254,7 @@ _`symmetry <point group>`_
 
 Declare a point group symmetry for single-body structures. The relative location and orientation of the replicas are optimized when the`parameter` `symmetry` argument is non-zero. 
 
-Currently, the following groups have been implemented: `p2`, `p3`, `p4`. 
+Currently, the following groups have been implemented: `p2`.
 
 <details>
 <summary>Why should I declare symmetries instead of simply optimizing two copies of the same domain?</summary>  
@@ -262,6 +264,55 @@ You also restrain the system to have fewer optimizable parameters over the two-c
 
 > [!WARNING]
 > This is an experimental feature. Use at your own risk. 
+
+---
+
+### print
+_`print <message> <colour>`_
+
+Print a message to the terminal. 
+
+* **`message`** [`string`]: The message to be printed.
+* `color` [`string`]: The color of the text. Most basic colors are available; see [this link](https://github.com/AUSAXS/AUSAXS/blob/7e46a070c1fe2c2a9f2afa59013120faa1243943/include/core/utility/ConsoleColor.h#L15) for a list. 
+
+Several runtime parameters can be printed using special keywords:  
+i. `{iteration}`: The current iteration number.  
+ii. `{iterations_total}`: The total iteration number.  
+iii. `{chi2}`: The current $\chi^2$ value.  
+iv. `{chi2_penalty}`: The current penalty to the $\chi^2$.  
+v. `{chi2_no_penalty}`: The current $\chi^2$ without penalties. 
+
+<details>
+<summary>Example</summary>
+
+```
+print {
+	msg "{iteration}/{iterations_total}: Chi2 is {chi2}."
+	color "red"
+}
+```
+
+</details>
+
+---
+
+### log
+_`log <message>`_
+
+Write a message to the log. 
+
+* **`message`** [`string`]: The message to log. 
+
+The same substitutions available for [`print`](#print) may be used here as well. 
+
+---
+
+### seed
+_`seed <seed>`_
+
+Set the seed of the random number generator. 
+
+* **`seed`** [`int`]: The seed. 
 
 ---
 
