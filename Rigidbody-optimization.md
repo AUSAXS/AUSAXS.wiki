@@ -167,8 +167,8 @@ Create constraints between bodies.
 
 The following options are available for the`type`:
  1. `center_mass`: Constrain the center-of-mass distance of the two bodies.  
- 2. `bond`: Constrain a carbon-carbon bond
-     i. If `iatom1` and `iatom2` are given: Constrain the given carbon atoms. 
+ 2. `bond`: Constrain a carbon-carbon bond  
+     i. If `iatom1` and `iatom2` are given: Constrain the given carbon atoms.  
      ii. If not: Constrain the two closest carbon atoms in the two bodies. 
  3. `distance`: Constrain atom `iatom1` and `iatom2` with length `distance`. 
  4. `attract`: Create a maximum `distance` constraint between the two bodies.
@@ -185,7 +185,7 @@ _`autoconstrain <strategy>`_
 
 Automatically create constraints between all bodies.  
 * **`strategy`** [`string`] sets the generation strategy.  
-  i. `linear`: Linearly connect all bodies with `bond` constraints. 
+  i. `linear`: Linearly connect all bodies with `bond` constraints.  
   ii. `volumetric`: Create constraints between all bodies which are in close proximity to each other. 
 
 > [!TIP]
@@ -215,8 +215,8 @@ _`select <strategy>`_
 
 Specify how to select the bodies to transform.  
 * **`strategy`** [`string`]: The chosen strategy.  
-  i. `random_body`: Select a random body to transform. 
-  ii. `random_constraint`: Select a random constraint to transform from. 
+  i. `random_body`: Select a random body to transform.  
+  ii. `random_constraint`: Select a random constraint to transform from.  
   iii. `sequential`: Select each body in sequential order. 
 
 ---
