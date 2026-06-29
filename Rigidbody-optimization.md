@@ -54,7 +54,7 @@ The remaining elements do not open their own scope.
 |--------------------|----------------------------|-------------|
 | [`load`](#load) | `pdb`, `saxs`, `splits`, `names` | Load a `.pdb` and a `.dat` file into memory. |
 | [`constrain`](#constrain) | `first`, `second`, `iatom1`, `iatom2`, `type` | Impose a new restraint on the structure. |
-| [`autoconstrain`](autoconstrain) | `strategy` | Generate automatic constraints on the structure. |
+| [`autoconstrain`](#autoconstrain) | `strategy` | Generate automatic constraints on the structure. |
 | [`parameter`](#parameter) | `iterations`, `translate`, `rotate`, `strategy`, `decay_strategy` | Specify how the transformation parameters should be generated. |
 | [`select`](#select) | `strategy` | Specify how to select the bodies to transform. | 
 | [`transform`](#transform) | `strategy` | Specify how to perform the transform. | 
@@ -185,11 +185,10 @@ _`autoconstrain <strategy>`_
 
 Automatically create constraints between all bodies.  
 * **`strategy`** [`string`] sets the generation strategy.  
-  i. `linear`: Linearly connect all bodies with `bond` constraints.  
-  ii. `volumetric`: Create constraints between all bodies which are in close proximity to each other. 
+  i. `backbone`: Go through the endpoints of each pair of bodies. If the C-alpha atoms located at these endpoints are close, create a `bond` constraint between them.
 
 > [!TIP]
-> This element is useful for quickly generating constraints in simple systems. 
+> This element is useful for quickly linking the backbone of a split single-chain structure.
 
 ---
 
