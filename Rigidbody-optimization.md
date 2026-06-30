@@ -247,13 +247,15 @@ You can use a wildcard `%` in the path name to avoid overwriting the same data f
 ---
 
 ### symmetry
-_`symmetry <point group>`_
+_`symmetry <body> <symmetry group>`_
 
-* **`point group`** [`string`]: The point group symmetry to initialize. 
+* **`symmetry group`** [`string`]: The symmetry group to instantiate. Options:  
+  i. `p2`: Point group of order 2. Ideal for dimers.  
+  ii. `C[1-12]`: Cyclic group of order [1-12].  
+  iii. `tetrahedral`, `octahedral`, `icosahedral`: Various polyhedral symmetries.  
+* `body` [`string`]: The body to attach the symmetry to.  
 
-Declare a point group symmetry for single-body structures. The relative location and orientation of the replicas are optimized when the`parameter` `symmetry` argument is non-zero. 
-
-Currently, the following groups have been implemented: `p2`.
+Declare a symmetry for a given body. The relative location and orientation of the replicas are optimized when the`parameter` `symmetry` argument is non-zero. 
 
 <details>
 <summary>Why should I declare symmetries instead of simply optimizing two copies of the same domain?</summary>  
@@ -337,7 +339,7 @@ load {
 	saxs data/measurement.dat
 	split 7 99 199 292
 }
-autoconstrain linear
+autoconstrain backbone
 
 save initial_state.pdb
 save trajectory.xyz
