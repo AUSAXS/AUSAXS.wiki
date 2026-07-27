@@ -1,7 +1,14 @@
 
+
 _**Notice**: This tool is still in active development._
 
 This tool allows you to perform custom rigidbody optimizations on your structures. Here we cover all of the arguments and settings available for the procedure, and also how to create your custom configuration files. 
+
+_**NEW**_: You can now use this tool via the new Python GUI. Simply run the following commands to start it!
+```python
+pip install pyausaxs[all]
+ausaxs gui
+```
 
 # Arguments
 Only two arguments are required for the most basic usage: a path to a high-resolution atomic structure file, and the path to a SAXS data file:  
@@ -59,7 +66,12 @@ The remaining elements do not open their own scope.
 | [`select`](#select) | `strategy` | Specify how to select the bodies to transform. | 
 | [`transform`](#transform) | `strategy` | Specify how to perform the transform. | 
 | [`save`](#save) | `path` | Save various data from the current conformation.|
-| [`symmetry`](#symmetry) | `point group` | Declare a structural symmetry. |
+| [`rename`](#rename) | `body`, `name` | Rename a body. |
+| [`merge`](#merge) | `body`, `other bodies` | Merge a number of bodies. |
+| [`delete`](#delete) | `bodies` | Delete a number of bodies. |
+| [`split`](#split) | `body`, `splits` | Split the body at the given residue ids. |
+| [`symmetry`](#symmetry) | `body`, `symmetry type` | Declare a structural symmetry. |
+| [`convert_to_symmetry`](#convert_to_symmetry) | `bodies`, `symmetry type` | Decompose bodies into a symmetry. | 
 | [`print`](#print) | `msg` | Print a message to the terminal. |
 | [`log`](#log) | `msg` | Log a message to the log file. |
 | [`seed`](#seed) | `seed` | Set the seed for the random number generator. |
@@ -138,14 +150,14 @@ At least one `load` element must contain the `saxs` argument.
 _Single file_: 
 - If `pdb` is a single path and no `split` is given, the entire structure is loaded as a single body. 
 - If `pdb` is a single path and `split = chain`, the structure is split into multiple bodies based on their chainID. 
-- If `pdb` is a single path and `split` is a list of indices, the structure is split into multiple bodies at these indices. 
+- If `pdb` is a single path and `split` is a list of residue ids, the structure is split into multiple bodies at these ids. 
 
 _Wildcards_: 
-- If `pdb` is a single path containing the character `%`, it is interpreted as a wildcard. 
-&emsp;_Example_: Say you want to load the three files `file01.pdb`, `file02.pdb`, and `file03.pdb`. Then you can use `load file%%.pdb` to load them all.
+* If `pdb` is a single path containing the character `%`, it is interpreted as a wildcard.  
+_Example_: Say you want to load the three files `file01.pdb`, `file02.pdb`, and `file03.pdb`. Then you can use `load file%%.pdb` to load them all.
 
 _Multiple files_: 
-- If `pdb` is a list of paths, the `split` argument is ignored and each structure is loaded as a separate body. 
+* If `pdb` is a list of paths, the `split` argument is ignored and each structure is loaded as a separate body. 
 
 Bodies are initialized with the default names `bx`, where `x` is a simple counter starting at `1`. Alternatively, if the `names` argument is supplied, they can be referred to using those.  
 
@@ -216,7 +228,8 @@ Specify how to select the bodies to transform.
 * **`strategy`** [`string`]: The chosen strategy.  
   i. `random_body`: Select a random body to transform.  
   ii. `random_constraint`: Select a random constraint to transform from.  
-  iii. `sequential`: Select each body in sequential order. 
+  iii. `sequential`: Select each body in sequential order.  
+  iv. `<body>`: Select the specific body or symmetry. 
 
 ---
 
@@ -246,13 +259,50 @@ You can use a wildcard `%` in the path name to avoid overwriting the same data f
 
 ---
 
+### rename  
+_`rename <body> <name>`_
+
+* **`body`** [`string`]: The body to be renamed. 
+* **`name`** [`string`]: The new name. 
+
+Rename a given body. The new name can be used to refer to this body in other elements. 
+
+---
+
+### merge  
+_`merge <body> <other bodies>`_
+
+* **`body`** [`string`]: The primary body. 
+* **`other bodies`** [`string`]: The bodies to be merged into the primary.
+
+---
+
+### delete  
+_`delete <bodies>`_
+
+* **`bodies`** [`string`]: The bodies to be deleted. 
+
+---
+
+### split  
+_`split <body> <splits>`_
+
+* **`body`** [`string`]: The body to be split. 
+* **`splits`** [`int`]: The list of residue ids to perform the split at. 
+
+Split the given body into a number of new bodies, separated at the given residue ids. 
+
+---
+
 ### symmetry
 _`symmetry <body> <symmetry group>`_
 
 * **`symmetry group`** [`string`]: The symmetry group to instantiate. Options:  
   i. `p2`: Point group of order 2. Ideal for dimers.  
-  ii. `C[1-12]`: Cyclic group of order [1-12].  
+  ii. `c[2-12]`: Cyclic group of order [2-12].  
   iii. `tetrahedral`, `octahedral`, `icosahedral`: Various polyhedral symmetries.  
+  iv. `d[2-12]`: Dihedral group of order [2-12]. 
+  v. `dp[2-12]`: Planar dihedral group of order [2-12]. 
 * `body` [`string`]: The body to attach the symmetry to.  
 
 Declare a symmetry for a given body. The relative location and orientation of the replicas are optimized when the`parameter` `symmetry` argument is non-zero. 
@@ -263,8 +313,17 @@ By declaring a symmetry with this element, you switch to a more efficient symmet
 You also restrain the system to have fewer optimizable parameters over the two-copy approach, further increasing efficiency. 
 </details>
 
-> [!WARNING]
-> This is an experimental feature. Use at your own risk. 
+---
+
+### convert_to_symmetry
+_`convert_to_symmetry <bodies> <symmetry group>`_
+* **`bodies`** [`string`]: The bodies to decompose. Options:  
+  i. single body: The body will automatically be split into the required number of subunits.  
+  ii. multiple bodies: The body range to decompose.  
+* **`symmetry group`** [`string`]: The symmetry group to instantiate.  
+* `tolerance`: The maximum RMSD value allowed for the conversion.  
+
+Convert the bodies into the given symmetry. The result will be a single body with the requested symmetry that best resembles the original structure. If the agreement is lower than the tolerance, the element fails.  
 
 ---
 
@@ -281,7 +340,8 @@ i. `{iteration}`: The current iteration number.
 ii. `{iterations_total}`: The total iteration number.  
 iii. `{chi2}`: The current $\chi^2$ value.  
 iv. `{chi2_penalty}`: The current penalty to the $\chi^2$.  
-v. `{chi2_no_penalty}`: The current $\chi^2$ without penalties. 
+v. `{chi2_no_penalty}`: The current $\chi^2$ without penalties.  
+vi. `{body_names}`: The currently available body names.  
 
 <details>
 <summary>Example</summary>
