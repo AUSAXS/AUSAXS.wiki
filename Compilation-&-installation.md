@@ -1,4 +1,22 @@
-Recent precompiled executables for all platforms are available in the [releases](https://github.com/klytje/AUSAXS/releases) section. 
+`AUSAXS` can be installed in three ways:  
+1. [Installing the Python wrapper](#Installation-via-the-Python-wrapper),  
+2. [Downloading the latest release](#Downloading-the-latest-GitHub-release), and  
+3. [Compiling it yourself](#Compiling-the-library-yourself). 
+
+### Installation via the Python wrapper. 
+
+The latest version can be easily installed by running the following: 
+```python
+pip install pyausaxs[all]
+```
+
+See the [pyausaxs repository](https://github.com/AUSAXS/pyAUSAXS) for more information. 
+
+### Downloading the latest GitHub release. 
+
+Recent precompiled executables for all platforms are available in the [releases](https://github.com/klytje/AUSAXS/releases) section.
+
+### Compiling the library yourself.  
 
 If you prefer compiling the library yourself, this is also fairly straightforward, requiring only that `curl` is available on the system. Since the codebase is written in modern `C++20`, a recent compiler supporting this is also required. The compilation has been verified to work with GCC v11+, Clang v15+, and MSVC 2022+.
 
