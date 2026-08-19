@@ -83,10 +83,11 @@ The two forms cannot be combined; an element takes its arguments either inline o
 ---
 
 ### loop 
-_`loop <N>`_  
+_`loop <name> <N>`_  
 
 Open and loop over a new scope `N` times.
 
+* `name
 * `N` [`int`]: The number of times the scope will be run. 
 
 If `N` is not provided, the `iteration` number from the last `parameter` element will be used instead. 
