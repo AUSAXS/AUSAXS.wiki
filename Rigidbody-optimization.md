@@ -75,6 +75,7 @@ The remaining elements do not open their own scope.
 | [`log`](#log) | `message` | Log a message to the log file. |
 | [`seed`](#seed) | `seed` | Set the seed for the random number generator. |
 | [`update`](#update) | `structure` | Publish the current structure to the GUI preview. |
+| [`copy_loop`](#copy_loop) | `name` | Copy and run a previously declared loop. |
 
 Single-argument elements can be written as `<element> <argument>`, while multi-argument elements must be split over multiple lines; see the example at the end. 
 
@@ -87,11 +88,11 @@ _`loop <name> <N>`_
 
 Open and loop over a new scope `N` times.
 
-* `name
+* `name` [`string`]: The name to reference this loop by later.  
 * `N` [`int`]: The number of times the scope will be run. 
 
 If `N` is not provided, the `iteration` number from the last `parameter` element will be used instead. 
-Remember to terminate the scope with an `end` statement. 
+Remember to terminate the scope with an `end` statement.  
 
 ---
 
@@ -419,6 +420,14 @@ Publish the current conformation to the GUI live preview.
 * **`structure`** [`string`]: The only supported target. 
 
 Place this inside the optimization loop to update the preview as the run progresses. It does nothing if no GUI is connected.
+
+---
+
+### copy_loop
+_`loop copy <name>`_
+
+Copy a previously defined loop. This will run it exactly as it was defined, including all contents, the same number of times as the original. 
+This does _not_ open a new scope, and should _not_ be terminated by an `end` statement. 
 
 ---
 
