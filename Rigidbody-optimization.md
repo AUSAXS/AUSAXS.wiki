@@ -1,5 +1,3 @@
-
-
 _**Notice**: This tool is still in active development._
 
 This tool allows you to perform custom rigidbody optimizations on your structures. Here we cover all of the arguments and settings available for the procedure, and also how to create your custom configuration files. 
@@ -29,7 +27,7 @@ All elements in the following table opens a new scope (code block), and must be 
 |[`loop`](#loop) | `N` | Loops over elements in its scope `N` times. 
 | [`every`](#every) | `N` | Run elements in its scope once for every `N` iterations. 
 | [`on_improvement`](#on_improvement) | | Run elements in its scope if a better conformation was found. |
-| [`optimize_once`](#optimize) | | Optimize the structure once using the currently specified options. Its scope contains the transformed structure. |
+| [`optimize_once`](#optimize_once) | | Optimize the structure once using the currently specified options. Its scope contains the transformed structure. |
 | [`end`](#end) | | This element marks the end of a scope. |
 
 These are the basic building blocks of your script, and can be combined in any way you like. 
@@ -59,10 +57,11 @@ end
 The remaining elements do not open their own scope. 
 | Element            | Arguments                       | Description |
 |--------------------|----------------------------|-------------|
-| [`load`](#load) | `pdb`, `saxs`, `splits`, `names` | Load a `.pdb` and a `.dat` file into memory. |
-| [`constrain`](#constrain) | `first`, `second`, `iatom1`, `iatom2`, `type` | Impose a new restraint on the structure. |
+| [`load`](#load) | `pdb`, `saxs`, `split`, `names` | Load a `.pdb` and a `.dat` file into memory. |
+| [`output`](#output) | `path`, `mode` | Set the folder all output is written to. |
+| [`constrain`](#constrain) | `first`, `second`, `iatom1`, `iatom2`, `type`, `distance` | Impose a new restraint on the structure. |
 | [`autoconstrain`](#autoconstrain) | `strategy` | Generate automatic constraints on the structure. |
-| [`parameter`](#parameter) | `iterations`, `translate`, `rotate`, `strategy`, `decay_strategy` | Specify how the transformation parameters should be generated. |
+| [`parameter`](#parameter) | `iterations`, `translate`, `rotate`, `sym_translate`, `sym_rotate`, `decay` | Specify how the transformation parameters should be generated. |
 | [`select`](#select) | `strategy` | Specify how to select the bodies to transform. | 
 | [`transform`](#transform) | `strategy` | Specify how to perform the transform. | 
 | [`save`](#save) | `path` | Save various data from the current conformation.|
@@ -71,12 +70,15 @@ The remaining elements do not open their own scope.
 | [`delete`](#delete) | `bodies` | Delete a number of bodies. |
 | [`split`](#split) | `body`, `splits` | Split the body at the given residue ids. |
 | [`symmetry`](#symmetry) | `body`, `symmetry type` | Declare a structural symmetry. |
-| [`convert_to_symmetry`](#convert_to_symmetry) | `bodies`, `symmetry type` | Decompose bodies into a symmetry. | 
+| [`convert_to_symmetry`](#convert_to_symmetry) | `bodies`, `type`, `tolerance` | Decompose bodies into a symmetry. | 
 | [`print`](#print) | `msg` | Print a message to the terminal. |
-| [`log`](#log) | `msg` | Log a message to the log file. |
+| [`log`](#log) | `message` | Log a message to the log file. |
 | [`seed`](#seed) | `seed` | Set the seed for the random number generator. |
+| [`update`](#update) | `structure` | Publish the current structure to the GUI preview. |
 
 Single-argument elements can be written as `<element> <argument>`, while multi-argument elements must be split over multiple lines; see the example at the end. 
+
+The two forms cannot be combined; an element takes its arguments either inline or in a block, never both. Unrecognised argument names and wrong argument counts are both rejected, with the error listing what the element accepts.
 
 ---
 
@@ -137,11 +139,11 @@ Mark the end of a scope.
 ---
 
 ### load
-_`load <pdb> <saxs> <splits> <names>`_  
+_`load <pdb> <saxs> <split> <names>`_  
 
 * **`pdb`** [`string`]: Path to the structure file. 
 * **`saxs`** [`string`]: Path to the SAXS data file. 
-* `splits` [`string`, `vector<int>`]: Declare how to split the structure file into bodies. 
+* `split` [`string`, `vector<int>`]: Declare how to split the structure file into bodies. 
 * `names` [`string`, `vector<string>`]: Custom names for the loaded bodies. 
 
 This element handles all external file imports and thus supports a few different modes.  
@@ -162,8 +164,20 @@ _Multiple files_:
 Bodies are initialized with the default names `bx`, where `x` is a simple counter starting at `1`. Alternatively, if the `names` argument is supplied, they can be referred to using those.  
 
 > [!TIP]
-> You can use relative paths starting from both the configuration file and from where the program is running. 
+> Paths are resolved relative to where the program was launched, and then relative to the folder holding the configuration file. The latter lets a script reference files placed next to it no matter where it is run from.
 
+---
+
+### output
+_`output <path> <mode>`_  
+
+Set the folder all output is written to. 
+
+* **`path`** [`string`]: The output folder. 
+* `mode` [`string`]: How `path` is resolved.  
+  i. `relative`: Relative to where the program was launched. This is the default.  
+  ii. `relative_config`: Relative to the folder holding the configuration file. 
+  iii. `absolute`: As an absolute path.
 ---
 
 ### constrain
@@ -178,7 +192,7 @@ Create constraints between bodies.
 * `distance` [`float`]: The target distance. 
 
 The following options are available for the`type`:
- 1. `center_mass`: Constrain the center-of-mass distance of the two bodies.  
+ 1. `cm`: Constrain the center-of-mass distance of the two bodies.  
  2. `bond`: Constrain a carbon-carbon bond  
      i. If `iatom1` and `iatom2` are given: Constrain the given carbon atoms.  
      ii. If not: Constrain the two closest carbon atoms in the two bodies. 
@@ -197,7 +211,7 @@ _`autoconstrain <strategy>`_
 
 Automatically create constraints between all bodies.  
 * **`strategy`** [`string`] sets the generation strategy.  
-  i. `backbone`: Go through the endpoints of each pair of bodies. If the C-alpha atoms located at these endpoints are close, create a `bond` constraint between them.
+  i. `backbone`: Go through the endpoints of each pair of bodies. If the C-alpha atoms located at these endpoints are close, create a `bond` constraint between them.  
 
 > [!TIP]
 > This element is useful for quickly linking the backbone of a split single-chain structure.
@@ -205,19 +219,36 @@ Automatically create constraints between all bodies.
 ---
 
 ### parameter
-_`parameter <iterations> <translate> <rotate> <symmetry> <decay_strategy>`_  
+_`parameter <iterations> <translate> <rotate> <sym_translate> <sym_rotate> <decay>`_
 
-Specify a parameter generator for the transformations.  
-* **`iterations`** [`int`]: set the decay rate of the generator.  
-* **`translate`** [`float`]: set the initial amplitude of translational transforms. 
-* **`rotate`** [`float`]: set the initial amplitude of rotational transforms.   
-* `symmetry` [`float`]: enable symmetry optimization. 
-* `decay_strategy` [`string`]: `linear`, `exponential`.
+Specify a parameter generator for the transformations.
+* **`iterations`** [`int`]: set the decay rate of the generator.
+* `translate` [`float`]: the amplitude of body translations, in Ångström.
+* `rotate` [`float`]: the amplitude of body rotations, in radians.
+* `sym_translate` [`float`]: the amplitude of symmetry translations, in Ångström.
+* `sym_rotate` [`float`]: the amplitude of symmetry rotations, in radians.
+* `decay` [`string`]: `linear`, `exponential`, `none`. Defaults to `linear`.
 
-`translate` and `rotate` can be set to `0` to disable that component. 
+Each amplitude is an upper bound on the magnitude of that component's contribution to a single step, scaled down over the run by the `decay` strategy. The four components are independent, and can be toggled off by setting them to zero. 
+
+* `translate` and `rotate` move the real bodies themselves.
+* `sym_translate` and `sym_rotate` move the parameters of any [declared symmetries](#symmetry).
+
+<details>
+<summary>Which amplitudes should I set?</summary>
+
+For a structure of independent bodies joined by constraints, use `translate` and `rotate`.
+
+For a structure whose only freedom is a declared symmetry, use `sym_translate` and `sym_rotate` only. The symmetric copies are generated from the base body's _current_ position, so translating or rotating the base body moves the whole assembly rigidly and does not change the scattering — spending steps on it is pure waste.
+
+For a structure with both (e.g. a symmetric assembly whose subunit has been [split](#split) into domains), set all four. Their relative sizes then express how much you trust each part of the starting model.
+</details>
 
 > [!TIP]
-> A good strategy is to start with big transforms and perfect the structure at the end.  
+> A good strategy is to start with big transforms and perfect the structure at the end. Note that the amplitudes decay over the run, so an over-large starting amplitude is not fatal — it merely wastes the early iterations, during which nothing is accepted. If your run only starts improving halfway through, your amplitudes were too large.
+
+> [!NOTE]
+> All rotation amplitudes are angles in radians. `rotate 3` is thus a rotation of nearly 172°, not 3°.
 
 ---
 
@@ -228,8 +259,9 @@ Specify how to select the bodies to transform.
 * **`strategy`** [`string`]: The chosen strategy.  
   i. `random_body`: Select a random body to transform.  
   ii. `random_constraint`: Select a random constraint to transform from.  
-  iii. `sequential`: Select each body in sequential order.  
-  iv. `<body>`: Select the specific body or symmetry. 
+  iii. `sequential_body`: Select each body in sequential order.  
+  iv. `sequential_constraint`: Select each constraint in sequential order.  
+  v. `<body>`: Select the specific body or symmetry. 
 
 ---
 
@@ -305,7 +337,7 @@ _`symmetry <body> <symmetry group>`_
   v. `dp[2-12]`: Planar dihedral group of order [2-12]. 
 * `body` [`string`]: The body to attach the symmetry to.  
 
-Declare a symmetry for a given body. The relative location and orientation of the replicas are optimized when the`parameter` `symmetry` argument is non-zero. 
+Declare a symmetry for a given body.
 
 <details>
 <summary>Why should I declare symmetries instead of simply optimizing two copies of the same domain?</summary>  
@@ -316,14 +348,15 @@ You also restrain the system to have fewer optimizable parameters over the two-c
 ---
 
 ### convert_to_symmetry
-_`convert_to_symmetry <bodies> <symmetry group>`_
+_`convert_to_symmetry <bodies> <type>`_
 * **`bodies`** [`string`]: The bodies to decompose. Options:  
   i. single body: The body will automatically be split into the required number of subunits.  
   ii. multiple bodies: The body range to decompose.  
-* **`symmetry group`** [`string`]: The symmetry group to instantiate.  
+* **`type`** [`string`]: The symmetry group to instantiate.  
 * `tolerance`: The maximum RMSD value allowed for the conversion.  
 
 Convert the bodies into the given symmetry. The result will be a single body with the requested symmetry that best resembles the original structure. If the agreement is lower than the tolerance, the element fails.  
+The inline form `convert_to_symmetry <type>` applies to every loaded body.  
 
 ---
 
@@ -377,6 +410,17 @@ Set the seed of the random number generator.
 
 ---
 
+### update
+_`update structure`_  
+
+Publish the current conformation to the GUI live preview. 
+
+* **`structure`** [`string`]: The only supported target. 
+
+Place this inside the optimization loop to update the preview as the run progresses. It does nothing if no GUI is connected.
+
+---
+
 ## Example configuration:
 First you must specify the structure to transform through the `load` element. Afterwards you can impose constraints on the loaded structure, either through the manual `constrain` elements or the automatic `autoconstrain`.  
 
@@ -403,10 +447,10 @@ autoconstrain backbone
 
 save initial_state.pdb
 save trajectory.xyz
-parameter_strategy {
+parameter {
 	iterations 1000
 	translate 10
-	rotate 3
+	rotate 0.5
 }
 
 print "Initial chi2: {chi2}"
@@ -446,10 +490,10 @@ output output/symmetry
 
 save initial_state.pdb
 save trajectory.xyz
-parameter_strategy {
+parameter {
 	iterations 1000
-	translate 0
-	rotate 0
+	sym_translate 20
+	sym_rotate 1.5
 }
 
 loop
