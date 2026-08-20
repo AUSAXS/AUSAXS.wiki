@@ -421,6 +421,9 @@ Publish the current conformation to the GUI live preview.
 
 Place this inside the optimization loop to update the preview as the run progresses. It does nothing if no GUI is connected.
 
+> [!NOTE]
+> Rejected states are only available inside the [`optimize_once`](#optimize_once) [scope](#Scope-elements). Placing this element outside its scope will only update once a new state is accepted. 
+
 ---
 
 ### copy_loop
