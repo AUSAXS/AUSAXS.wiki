@@ -86,7 +86,7 @@ The two forms cannot be combined; an element takes its arguments either inline o
 ### loop 
 _`loop <name> <N>`_  
 
-Open and loop over a new scope `N` times.
+Open and loop over a new [scope](#Scope-elements) `N` times.
 
 * `name` [`string`]: The name to reference this loop by later.  
 * `N` [`int`]: The number of times the scope will be run. 
@@ -100,7 +100,7 @@ Remember to terminate the scope with an `end` statement.
 _`optimize_once`_  
 
 Generate and apply a single transform using the current set of parameters. 
-This will open a new scope containing the transformed structure. When the scope ends, the structure fitness is evaluated:
+This will open a new [scope](#Scope-elements) containing the transformed structure. When the scope ends, the structure fitness is evaluated:
 * $\chi^2$ is better than the current best: The transformed structure is kept, and will persist after the scope ends. 
 * $\chi^2$ is worse: The transformed structure will be discarded when the scope ends. 
 
@@ -113,7 +113,7 @@ Remember to terminate the scope with an `end` statement.
 ### every
 _`every <N>`_  
 
-Open a new scope which will run once every `N` iterations.  
+Open a new [scope](#Scope-elements) which will run once every `N` iterations.  
 
 * **`N`** [`int`]: The number of activations required before the contained scope is run. 
 
@@ -127,7 +127,7 @@ Remember to terminate the scope with an `end` statement.
 ### on_improvement
 _`on_improvement`_
 
-Open a new scope which will only be run if a better conformation (lower chi2) was found this iteration. 
+Open a new [scope](#Scope-elements) which will only be run if a better conformation (lower chi2) was found this iteration. 
 Remember to terminate the scope with an `end` statement. 
 
 > [!NOTE]
@@ -136,7 +136,7 @@ Remember to terminate the scope with an `end` statement.
 ### end
 _`end`_  
 
-Mark the end of a scope. 
+Mark the end of a [scope](#Scope-elements). 
 
 ---
 
@@ -427,7 +427,7 @@ Place this inside the optimization loop to update the preview as the run progres
 _`loop copy <name>`_
 
 Copy a previously defined loop. This will run it exactly as it was defined, including all contents, the same number of times as the original. 
-This does _not_ open a new scope, and should _not_ be terminated by an `end` statement. 
+This does _not_ open a new [scope](#Scope-elements), and should _not_ be terminated by an `end` statement. 
 
 ---
 
