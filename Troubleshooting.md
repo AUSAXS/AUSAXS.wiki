@@ -12,21 +12,15 @@ The Microsoft SmartScreen filter may warn you about potential security risks whe
 **Warning!** You should only ignore SmartScreen warnings for software you trust! AUSAXS is completely open source, so if you have any security concerns, you are free to check the code. 
 </details>
 
-<details>
-<summary>Why is a black box (terminal) opening when I run the program?</summary>
-When using the graphical interface, a new process must be launched to run either the Python or precompiled plotting scripts. Currently, a new terminal is therefore opened to run these commands. <br><br>
-
-If you have experience coding for Windows, please consider contributing a better way to execute commands. 
-</details>
 
 ## MacOS
 
 <details>
 <summary>Why does it immediately crash upon opening the program?</summary>
 
-The GUI binaries are compiled against specific MacOS versions, which are usually not backwards compatible. We strive to compile against the [oldest MacOS versions available](https://github.com/actions/runner-images?tab=readme-ov-file#available-images) for both CPU architectures on GitHub. <br><br>
+The binaries are compiled against specific MacOS versions, which are usually not backwards compatible. We strive to compile against the [oldest MacOS versions available](https://github.com/actions/runner-images?tab=readme-ov-file#available-images) on GitHub. <br><br>
 
-Should you encounter any issues with the architecture-specific programs, we recommend using the universal binaries, which are compiled without GUI support and should therefore be compatible with significantly older versions of MacOS. In case these also do not work, you can try to compile the software yourself as described [here](https://github.com/AUSAXS/AUSAXS/wiki/Compilation-&-installation#macos).
+In case they do not work on your system, you can try to compile the software yourself as described [here](https://github.com/AUSAXS/AUSAXS/wiki/Compilation-&-installation#macos).
 </details>
 
 ## Linux
