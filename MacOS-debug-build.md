@@ -1,6 +1,3 @@
-Make sure `libdwarf` is installed:  
-`brew install dwarfutils`
-
 Ensure `libiberty` is included in the binutils brew by adding `--enable-install-libiberty` to its configuration:  
 `brew edit binutils`
 
